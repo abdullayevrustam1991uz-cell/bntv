@@ -1,0 +1,338 @@
+{
+  "juftliklar": [
+    [
+      "09:00",
+      "10:20"
+    ],
+    [
+      "10:30",
+      "11:50"
+    ],
+    [
+      "12:00",
+      "13:20"
+    ],
+    [
+      "15:00",
+      "16:20"
+    ],
+    [
+      "16:30",
+      "17:00"
+    ]
+  ],
+  "kunlar": [
+    "Dushanba",
+    "Seshanba",
+    "Chorshanba",
+    "Payshanba",
+    "Juma",
+    "Shanba"
+  ],
+  "semestrlar": {
+    "K": {
+      "name": "Kuzgi 2026/2027",
+      "start": [
+        2026,
+        9,
+        14
+      ]
+    },
+    "B": {
+      "name": "Bahorgi",
+      "start": [
+        2027,
+        2,
+        15
+      ]
+    }
+  },
+  "mashgulotlar": [
+    {
+      "id": "k-yup125",
+      "turi": "Maʼruza/Seminar",
+      "semestr": "K",
+      "guruhlar": [
+        "YUP-125"
+      ],
+      "haftalik": [
+        {
+          "kun": "Payshanba",
+          "juftlik": 1,
+          "vaqt": "09:00-10:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "birinchi_dars": "2026-09-14",
+      "birinchi_dars_taxminiy": true
+    },
+    {
+      "id": "k-m-bi",
+      "turi": "Maʼruza",
+      "semestr": "K",
+      "guruhlar": [
+        "BI-224",
+        "BI-324",
+        "BI-424"
+      ],
+      "haftalik": [
+        {
+          "kun": "Dushanba",
+          "juftlik": 3,
+          "vaqt": "12:00-13:20"
+        },
+        {
+          "kun": "Seshanba",
+          "juftlik": 2,
+          "vaqt": "10:30-11:50"
+        }
+      ],
+      "xona": "201 aud",
+      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "birinchi_dars": "2026-11-02",
+      "birinchi_dars_taxminiy": true
+    },
+    {
+      "id": "k-m-bi5",
+      "turi": "Maʼruza",
+      "semestr": "K",
+      "guruhlar": [
+        "BI-524"
+      ],
+      "haftalik": [
+        {
+          "kun": "Dushanba",
+          "juftlik": 4,
+          "vaqt": "15:00-16:20"
+        },
+        {
+          "kun": "Seshanba",
+          "juftlik": 3,
+          "vaqt": "12:00-13:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "birinchi_dars": "2026-11-02",
+      "birinchi_dars_taxminiy": true
+    },
+    {
+      "id": "k-a-224",
+      "turi": "Amaliy",
+      "semestr": "K",
+      "guruhlar": [
+        "BI-224"
+      ],
+      "haftalik": [
+        {
+          "kun": "Payshanba",
+          "juftlik": 3,
+          "vaqt": "12:00-13:20"
+        },
+        {
+          "kun": "Shanba",
+          "juftlik": 2,
+          "vaqt": "10:30-11:50"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "birinchi_dars": "2026-11-02",
+      "birinchi_dars_taxminiy": true
+    },
+    {
+      "id": "k-a-324",
+      "turi": "Amaliy",
+      "semestr": "K",
+      "guruhlar": [
+        "BI-324"
+      ],
+      "haftalik": [
+        {
+          "kun": "Chorshanba",
+          "juftlik": 3,
+          "vaqt": "12:00-13:20"
+        },
+        {
+          "kun": "Shanba",
+          "juftlik": 1,
+          "vaqt": "09:00-10:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "birinchi_dars": "2026-11-02",
+      "birinchi_dars_taxminiy": true
+    },
+    {
+      "id": "k-a-424",
+      "turi": "Amaliy",
+      "semestr": "K",
+      "guruhlar": [
+        "BI-424"
+      ],
+      "haftalik": [
+        {
+          "kun": "Seshanba",
+          "juftlik": 4,
+          "vaqt": "15:00-16:20"
+        },
+        {
+          "kun": "Shanba",
+          "juftlik": 3,
+          "vaqt": "12:00-13:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "birinchi_dars": "2026-11-02",
+      "birinchi_dars_taxminiy": true
+    },
+    {
+      "id": "k-a-524",
+      "turi": "Amaliy",
+      "semestr": "K",
+      "guruhlar": [
+        "BI-524"
+      ],
+      "haftalik": [
+        {
+          "kun": "Payshanba",
+          "juftlik": 2,
+          "vaqt": "10:30-11:50"
+        },
+        {
+          "kun": "Juma",
+          "juftlik": 4,
+          "vaqt": "15:00-16:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "birinchi_dars": "2026-11-02",
+      "birinchi_dars_taxminiy": true
+    },
+    {
+      "id": "b-yup",
+      "turi": "Maʼruza/Seminar",
+      "semestr": "B",
+      "guruhlar": [
+        "YUP-124"
+      ],
+      "haftalik": [
+        {
+          "kun": "Dushanba",
+          "juftlik": 1,
+          "vaqt": "09:00-10:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "namuna"
+    },
+    {
+      "id": "b-m-bi",
+      "turi": "Maʼruza",
+      "semestr": "B",
+      "guruhlar": [
+        "BI-223",
+        "BI-323",
+        "BI-423"
+      ],
+      "haftalik": [
+        {
+          "kun": "Chorshanba",
+          "juftlik": 2,
+          "vaqt": "10:30-11:50"
+        }
+      ],
+      "xona": "201 aud",
+      "manba": "namuna"
+    },
+    {
+      "id": "b-m-bi5",
+      "turi": "Maʼruza",
+      "semestr": "B",
+      "guruhlar": [
+        "BI-523"
+      ],
+      "haftalik": [
+        {
+          "kun": "Seshanba",
+          "juftlik": 3,
+          "vaqt": "12:00-13:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "namuna"
+    },
+    {
+      "id": "b-a-223",
+      "turi": "Amaliy",
+      "semestr": "B",
+      "guruhlar": [
+        "BI-223"
+      ],
+      "haftalik": [
+        {
+          "kun": "Payshanba",
+          "juftlik": 1,
+          "vaqt": "09:00-10:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "namuna"
+    },
+    {
+      "id": "b-a-323",
+      "turi": "Amaliy",
+      "semestr": "B",
+      "guruhlar": [
+        "BI-323"
+      ],
+      "haftalik": [
+        {
+          "kun": "Payshanba",
+          "juftlik": 2,
+          "vaqt": "10:30-11:50"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "namuna"
+    },
+    {
+      "id": "b-a-423",
+      "turi": "Amaliy",
+      "semestr": "B",
+      "guruhlar": [
+        "BI-423"
+      ],
+      "haftalik": [
+        {
+          "kun": "Juma",
+          "juftlik": 1,
+          "vaqt": "09:00-10:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "namuna"
+    },
+    {
+      "id": "b-a-523",
+      "turi": "Amaliy",
+      "semestr": "B",
+      "guruhlar": [
+        "BI-523"
+      ],
+      "haftalik": [
+        {
+          "kun": "Juma",
+          "juftlik": 3,
+          "vaqt": "12:00-13:20"
+        }
+      ],
+      "xona": "112 mb",
+      "manba": "namuna"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Railway'ga faqat app/ va data/ kerak. Asl hujjatlar, prototip va lokal ma'lumotlar yuklanmaydi.
+materials/
+prototype/
+.claude/
+docs/
+app/node_modules/
+app/storage/
+app/backups/
+app/deploy/bntv.env
+*.docx
+*.pdf

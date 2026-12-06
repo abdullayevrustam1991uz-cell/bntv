@@ -1,0 +1,410 @@
+{
+  "3-mavzu": [
+    {
+      "savol": "Quyidagilardan qaysi biri qidiruvning texnik vositalariga kirmaydi?",
+      "variantlar": [
+        "Valyuta detektori",
+        "Metallodetektor",
+        "Endoskop",
+        "Koʻrik oynasi"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Yoqilgʻi baki yoki devor ichi kabi yopiq boʻshliqlarni ichidan koʻrish uchun qaysi optik asbob qoʻllaniladi?",
+      "variantlar": [
+        "Endoskop",
+        "Ultrabinafsha yoritgich",
+        "Dozimetr",
+        "Elektron tarozi"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Egiluvchan tolali optik koʻrik asbobi qanday ataladi?",
+      "variantlar": [
+        "Fleksoskop",
+        "Spektrometr",
+        "Radiometr",
+        "Peydjer"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Oʻquv dasturiga koʻra metallodetektorlar qanday turlarga boʻlinadi?",
+      "variantlar": [
+        "Portativ, statsionar va qoʻlda olib yuriladigan",
+        "Faqat statsionar",
+        "Optik va akustik",
+        "Alfa va gamma"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Baster qurilmasi qidiruvda nima uchun ishlatiladi?",
+      "variantlar": [
+        "Zichlik farqi orqali yashirin boʻshliq va qatlamlarni aniqlash",
+        "Radiatsiya darajasini oʻlchash",
+        "Banknota aslligini tekshirish",
+        "Radioaloqani taʼminlash"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Lazerli masofa oʻlchovchi qurilma qidiruvda qanday yordam beradi?",
+      "variantlar": [
+        "Ichki va tashqi oʻlchamlarni solishtirib, yashirin boʻshliqni topishga",
+        "Metall qotishmasini aniqlashga",
+        "Yuk vaznini oʻlchashga",
+        "Tasvirni yozib olishga"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Koʻrik shupi (zond) asosan nima uchun qoʻllaniladi?",
+      "variantlar": [
+        "Sochiluvchan va yumshoq yuklar ichini tekshirish",
+        "Hujjatlarni UB nurda tekshirish",
+        "Radioaktiv manbani aniqlash",
+        "Videokuzatuv"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Koʻrik oynasi qaysi joylarni koʻzdan kechirishga moʻljallangan?",
+      "variantlar": [
+        "Transport vositasining tagi va borish qiyin joylar",
+        "Yukning kimyoviy tarkibi",
+        "Banknota himoya belgilari",
+        "Radio chastotalar"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Oʻquv dasturida narkotik va portlovchi moddalarni aniqlovchi tizim qaysi mavzuda koʻrib chiqiladi?",
+      "variantlar": [
+        "Qidiruvning texnik vositalari",
+        "Aloqa vositalari",
+        "Vizual kuzatish vositalari",
+        "Hujjatlashtirish vositalari"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Qidiruv jarayonida elektr fonar nima uchun zarur?",
+      "variantlar": [
+        "Yoritilmagan boʻshliq va joylarni koʻzdan kechirish uchun",
+        "Lyuminessent himoya belgilarini koʻrish uchun",
+        "Masofani oʻlchash uchun",
+        "Dozani hisoblash uchun"
+      ],
+      "togri": 0
+    }
+  ],
+  "4-mavzu": [
+    {
+      "savol": "Ultrabinafsha yoritgich qaysi maqsadda qoʻllaniladi?",
+      "variantlar": [
+        "Banknota va aksiz markalaridagi lyuminessent himoya elementlarini tekshirish",
+        "Yashirin boʻshliqni topish",
+        "Yuk vaznini aniqlash",
+        "Radiatsiyani oʻlchash"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Valyuta detektori qaysi guruh vositalariga kiradi?",
+      "variantlar": [
+        "Qiyoslash (identifikatsiya) vositalari",
+        "Qidiruv vositalari",
+        "Aloqa vositalari",
+        "Vizual kuzatish vositalari"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Elektrokimyoviy metall detektori nimani aniqlaydi?",
+      "variantlar": [
+        "Qimmatbaho, rangli va qora metallar hamda qotishmalarni",
+        "Narkotik moddalarni",
+        "Radioaktiv izotoplarni",
+        "Yashirin boʻshliqlarni"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Tovar va transport vositalarining vaznini aniqlash uchun qaysi vosita qoʻllaniladi?",
+      "variantlar": [
+        "Elektron tarozi",
+        "Endoskop",
+        "Spektrometr",
+        "Fleksoskop"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Moddani joyida ekspress-analiz qilish uchun nimadan foydalaniladi?",
+      "variantlar": [
+        "Kimyoviy reaktivlar toʻplamidan",
+        "Koʻrik oynasidan",
+        "Radiostansiyadan",
+        "Videokameradan"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Metall va qorishmalarning portativ analizatori qaysi vositalar guruhiga kiradi?",
+      "variantlar": [
+        "Qiyoslash vositalari",
+        "Qidiruv vositalari",
+        "Hujjatlashtirish vositalari",
+        "Aloqa vositalari"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Banknotani UB nurda tekshirganda nima kuzatiladi?",
+      "variantlar": [
+        "Himoya tolalari va belgilarining yorugʻlanishi",
+        "Qogʻozning vazni",
+        "Metall tarkibi",
+        "Radiatsiya darajasi"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Qiyoslashning texnik vositalari asosan qaysi vazifani hal qiladi?",
+      "variantlar": [
+        "Tovar va hujjatlarning haqiqiyligi va deklaratsiyaga mosligini aniqlash",
+        "Yashirin boʻshliqlarni topish",
+        "Radioaloqa oʻrnatish",
+        "Hududni kuzatish"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Quyidagilardan qaysi biri qiyoslash vositasi emas?",
+      "variantlar": [
+        "Endoskop",
+        "Valyuta detektori",
+        "UB yoritgich",
+        "Elektron tarozi"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Zamonaviy valyuta detektorlari banknotalarni qaysi belgilar boʻyicha tekshiradi?",
+      "variantlar": [
+        "Ultrabinafsha, magnit va infraqizil belgilar",
+        "Faqat vazni boʻyicha",
+        "Faqat rangi boʻyicha",
+        "Radioaktivligi boʻyicha"
+      ],
+      "togri": 0
+    }
+  ],
+  "5-mavzu": [
+    {
+      "savol": "Radioaktivlikni kim kashf etgan?",
+      "variantlar": [
+        "Anri Bekkerel",
+        "Vilgelm Rentgen",
+        "Nils Bor",
+        "Isaak Nyuton"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Qaysi nurlanish eng yuqori oʻtuvchanlikka ega?",
+      "variantlar": [
+        "Gamma",
+        "Alfa",
+        "Beta",
+        "Barchasi bir xil"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Alfa zarrachalarni nima toʻxtata oladi?",
+      "variantlar": [
+        "Qogʻoz varagʻi",
+        "Faqat qalin qoʻrgʻoshin",
+        "Faqat beton devor",
+        "Hech narsa toʻxtatmaydi"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Beta nurlanish nimadan iborat?",
+      "variantlar": [
+        "Elektronlar (pozitronlar) oqimidan",
+        "Geliy yadrolaridan",
+        "Elektromagnit toʻlqinlardan",
+        "Neytronlardan"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "IdentiFINDER qanday asbob?",
+      "variantlar": [
+        "Radionuklidni aniqlovchi portativ gamma-spektrometr",
+        "Metallodetektor",
+        "Valyuta detektori",
+        "Videokamera"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Oʻquv dasturiga koʻra MKS-A03 qanday qurilma?",
+      "variantlar": [
+        "Universal portativ radiometr-spektrometr",
+        "Elektron tarozi",
+        "Radiostansiya",
+        "Endoskop"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Radiatsiyaviy peydjerning asosiy vazifasi nima?",
+      "variantlar": [
+        "Inspektorni radiatsiya darajasi oshgani haqida ogohlantirish",
+        "Yukni oʻlchash",
+        "Hujjatni tekshirish",
+        "Aloqa oʻrnatish"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Transport va yoʻlovchilarni chegarada uzluksiz tekshiruvchi statsionar radiatsion nazorat tizimi qanday ataladi?",
+      "variantlar": [
+        "Portal monitor",
+        "Endoskop",
+        "Fleksoskop",
+        "Koʻrik shupi"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Ekvivalent dozaning SI tizimidagi birligi qaysi?",
+      "variantlar": [
+        "Zivert",
+        "Bekkerel",
+        "Grey",
+        "Rentgen"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Spektrometrning oddiy dozimetrdan asosiy farqi nimada?",
+      "variantlar": [
+        "Radionuklid turini aniqlay oladi",
+        "Faqat haroratni oʻlchaydi",
+        "Faqat vaznni oʻlchaydi",
+        "Farqi yoʻq"
+      ],
+      "togri": 0
+    }
+  ],
+  "9-mavzu": [
+    {
+      "savol": "Ikki energiyali rentgen tasvirida organik moddalar odatda qaysi rangda koʻrinadi?",
+      "variantlar": [
+        "Toʻq sariq",
+        "Koʻk",
+        "Yashil",
+        "Qizil"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Metallar (noorganik moddalar) rentgen tasvirida odatda qaysi rangda boʻladi?",
+      "variantlar": [
+        "Koʻk",
+        "Toʻq sariq",
+        "Pushti",
+        "Sariq"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Aralash (organik va noorganik) moddalar odatda qaysi rangda koʻrinadi?",
+      "variantlar": [
+        "Yashil",
+        "Koʻk",
+        "Toʻq sariq",
+        "Oq"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Rentgen nuri oʻta olmagan juda zich hudud tasvirda qanday koʻrinadi?",
+      "variantlar": [
+        "Qora",
+        "Oq",
+        "Yashil",
+        "Toʻq sariq"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Inspeksion-koʻrik majmualari nimani tekshirish uchun moʻljallangan?",
+      "variantlar": [
+        "Yuk mashinalari, konteynerlar va temir yoʻl vagonlarini",
+        "Faqat qoʻl yukini",
+        "Faqat pochta xatlarini",
+        "Faqat yoʻlovchilarni"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Qoʻl yuki va bagajni tekshirishda qaysi qurilma qoʻllaniladi?",
+      "variantlar": [
+        "Tunnel turidagi rentgen-televizion introskop",
+        "Portal monitor",
+        "Elektron tarozi",
+        "Radiostansiya"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Ikki energiyali rentgen tizimining asosiy afzalligi nima?",
+      "variantlar": [
+        "Moddalarni effektiv atom raqami boʻyicha rang bilan ajratish",
+        "Tasvirni tezroq chop etish",
+        "Radiatsiyani butunlay yoʻq qilish",
+        "Yuk vaznini oʻlchash"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Simfox dasturi nima uchun moʻljallangan?",
+      "variantlar": [
+        "Rentgen tasvirini tahlil qilishni oʻrgatuvchi simulyator",
+        "Radiatsiya dozasini hisoblash",
+        "Radioaloqa",
+        "Hujjat aylanishi"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Rentgen qurilmasida nurlanish qachon hosil boʻladi?",
+      "variantlar": [
+        "Faqat rentgen trubkasi yuqori kuchlanishda ishlaganda",
+        "Doimo, qurilma oʻchiq boʻlsa ham",
+        "Faqat tasvir saqlanganda",
+        "Faqat monitor yonganda"
+      ],
+      "togri": 0
+    },
+    {
+      "savol": "Rentgen tasvirini tahlil qilishda inspektor birinchi navbatda nimaga eʼtibor beradi?",
+      "variantlar": [
+        "Deklaratsiyaga mos kelmaydigan zichlik, rang va shakl anomaliyalariga",
+        "Yuk egasining ismiga",
+        "Transport rangiga",
+        "Yuk narxiga"
+      ],
+      "togri": 0
+    }
+  ]
+}

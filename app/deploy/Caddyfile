@@ -1,0 +1,32 @@
+# /etc/caddy/Caddyfile
+# Domen nomini o'zingiznikiga almashtiring. Caddy HTTPS sertifikatini o'zi oladi va yangilaydi
+# (domen shu serverga yo'naltirilgan, 80 va 443-portlar ochiq bo'lishi kerak).
+bntv.example.uz {
+	encode zstd gzip
+
+	# Video 1 GB gacha (ilova o'zi ham tekshiradi).
+	request_body {
+		max_size 1100MB
+	}
+
+	reverse_proxy 127.0.0.1:3000
+
+	log {
+		output file /var/log/caddy/bntv.log {
+			roll_size 20MiB
+			roll_keep 10
+		}
+	}
+}
+
+# Domen yo'q, faqat institut ichki tarmog'ida (IP manzil bilan) ishlatilsa, yuqoridagi blok o'rniga:
+#
+# :80 {
+# 	request_body {
+# 		max_size 1100MB
+# 	}
+# 	reverse_proxy 127.0.0.1:3000
+# }
+#
+# Bu holda bntv.env da BNTV_SECURE_COOKIES=0 qiling. Parollar tarmoqda shifrlanmay boradi,
+# shuning uchun faqat ishonchli ichki tarmoqda.

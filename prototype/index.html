@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BNTV o'quv platformasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: an institute's teaching tool, calm and exact
+   IDEA a customs post control desk: green uniform field, yellow inspection marks
+   PICTURE the working platform itself — topic list, editor, live test runner
+   COLOUR white ground, customs green #0e5a3f dominant, inspection yellow #f4c21b accent
+   TYPE Golos Text (handles Uzbek ʻ and Cyrillic) for display and text
+   LAYOUT green header band; sidebar of topics + editor; stacks to one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#10201a,#e6eee9);--mut:light-dark(#56675e,#9db1a6);--line:light-dark(#d6e1db,#263830);--soft:light-dark(#edf4f0,#15241d);--g:light-dark(#0e5a3f,#3fae82);--gd:#0b4532;--y:#f4c21b;--red:light-dark(#b3261e,#ff8a80);--ok:light-dark(#137a4b,#5fd39c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--gd);color:#fff;padding:18px max(4vw,16px) 0}
+.top .row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{flex:none}
+.brand h1{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.brand p{margin:4px 0 0;color:#cfe3d8;font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:#ffffff1a;border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;color:#fff;padding:9px 16px;border-radius:8px;min-height:40px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--y);color:#1b1a10}
+.top select{background:#fff;color:#10201a;border:0;border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px}
+.ginfo{max-width:1240px;margin:16px auto 0;display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 0 14px;border-top:1px solid #ffffff2a;font-size:14px;color:#d9ebe1}
+.ginfo b{color:#fff;font-weight:600}
+.sample{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 0;font-size:13px;color:var(--mut)}
+</style>
+<header class="top">
+  <div class="row">
+    <div class="brand">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="3" y="9" width="40" height="28" rx="5" fill="#0e5a3f" stroke="#f4c21b" stroke-width="2"/><rect x="9" y="15" width="28" height="16" rx="2" fill="#071f16"/><path d="M12 27h5l2-6 3 8 2-5h10" fill="none" stroke="#f4c21b" stroke-width="2" stroke-linejoin="round"/><rect x="15" y="37" width="16" height="4" rx="1" fill="#f4c21b"/></svg>
+      <div><h1>Bojxona nazorati texnik vositalari</h1><p>Bojxona instituti · o'quv platformasi</p></div>
+    </div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Rol">
+        <button id="rT" aria-pressed="true">O'qituvchi</button>
+        <button id="rS" aria-pressed="false">Talaba</button>
+      </div>
+      <label class="sr" for="gSel" style="position:absolute;left:-9999px">Guruh</label>
+      <select id="gSel"></select>
+    </div>
+  </div>
+  <div class="ginfo" id="ginfo"></div>
+</header>
+<p class="sample">Namuna: guruhlar, mavzular va soatlar kalendar reja va o'quv dasturingizdan olingan. Sanalar, talabalar va natijalar namuna uchun yozilgan.</p>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 48px}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.side h2,.main h2{font-size:20px;margin:0 0 10px;letter-spacing:-.01em}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tl button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;min-height:44px}
+.tl button[aria-current=true]{border-color:var(--g);background:var(--soft);box-shadow:inset 4px 0 0 var(--g)}
+.tl .n{font-weight:700;color:var(--g);font-size:18px;line-height:1.3;grid-row:span 2}
+.tl .t{font-weight:600;font-size:15px;line-height:1.3}
+.tl .m{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.dot{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.on::before{background:var(--g)}
+.dot.half::before{background:var(--y)}
+.mt{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.mt h3{font-size:16px;margin:0 0 8px}
+.mt ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px}
+.mt small{color:var(--mut)}
+</style>
+<main class="wrap">
+  <div id="app"></div>
+</main>
+
+<style>
+.panel{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ph{padding:18px 20px 0;background:var(--soft)}
+.ph .num{font-size:14px;color:var(--g);font-weight:600}
+.ph h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;margin:4px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+.ph .sess{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0 0 14px}
+.chip{font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip.am{border-color:var(--y)}
+.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--soft);padding:0 12px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:transparent;padding:12px 14px;min-height:44px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--g)}
+.pb{padding:20px}
+.lbl{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+textarea,input[type=text],input[type=url],input[type=number],input[type=datetime-local]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px}
+textarea{min-height:200px;resize:vertical;line-height:1.6}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;background:var(--g);color:#fff}
+.btn.y{background:var(--y);color:#1b1a10}
+.btn.gh{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.box{border:1px dashed var(--line);border-radius:12px;padding:18px;background:var(--soft)}
+.dastur{border-left:4px solid var(--y);padding:10px 14px;background:var(--soft);border-radius:0 10px 10px 0;margin-bottom:16px;font-size:15px}
+.dastur b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.lec{white-space:pre-wrap;max-width:70ch}
+.flist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.flist li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+video{width:100%;max-height:420px;border-radius:12px;background:#000;margin-top:12px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:q}
+.ql>li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;counter-increment:q}
+.ql .qh{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.ql .qh p{margin:0;font-weight:600}
+.ql .qh p::before{content:counter(q) ". ";color:var(--g)}
+.ql ul{margin:6px 0 0;padding-left:22px;font-size:15px}
+.ql .c{color:var(--ok);font-weight:600}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--g)}
+details{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+.err{color:var(--red);font-size:14px;margin:6px 0 0}
+.okm{color:var(--ok);font-size:14px;margin:6px 0 0}
+.opts4{display:grid;gap:8px;margin-top:10px}
+.opts4 label{display:flex;gap:10px;align-items:center}
+.opts4 input[type=radio]{width:20px;height:20px;flex:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);text-align:left;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.card:hover{border-color:var(--g)}
+.card .n{font-size:14px;color:var(--g);font-weight:700}
+.card .t{font-weight:600;line-height:1.3}
+.card .m{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut)}
+.card .sc{margin-top:auto;font-size:14px}
+.back{border:0;background:transparent;color:var(--g);font-weight:600;padding:8px 0;min-height:44px}
+.tc{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tc .big{font-size:28px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums}
+.run{display:grid;gap:16px}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--y);color:#1b1a10;border-radius:10px;padding:4px 12px;white-space:nowrap}
+.qbox{border:1px solid var(--line);border-radius:14px;padding:18px}
+.qbox h3{margin:0 0 14px;font-size:20px;line-height:1.3}
+.ans{display:grid;gap:10px}
+.ans button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:48px;display:flex;gap:12px;align-items:center}
+.ans button b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:14px}
+.ans button[aria-pressed=true]{border-color:var(--g);background:var(--soft)}
+.ans button[aria-pressed=true] b{background:var(--g);color:#fff}
+.qnav{display:flex;flex-wrap:wrap;gap:6px}
+.qnav button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.qnav .d{background:var(--soft);border-color:var(--g)}
+.qnav .cur{outline:3px solid var(--y)}
+.res{border:1px solid var(--line);border-radius:14px;padding:18px}
+.res .big{font-size:clamp(36px,6vw,56px);font-weight:700;line-height:1;color:var(--g)}
+.rv{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rv li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.rv .x{color:var(--red)}
+.rv .v{color:var(--ok)}
+.empty{color:var(--mut)}
+</style>
+
+<style>
+.subnav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow-x:auto}
+.subnav button{border:0;background:transparent;padding:10px 14px;min-height:44px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.subnav button[aria-current=true]{color:var(--ink);border-bottom-color:var(--y)}
+.jh{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
+.jh h2{font-size:clamp(24px,3vw,32px);margin:0;letter-spacing:-.02em;line-height:1.05}
+.jsum{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.today{display:flex;flex-direction:column;gap:2px;flex:1 1 280px}
+.today b{color:var(--g)}
+.wst{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mut)}
+.wst b{color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;white-space:nowrap}
+.chk input{width:20px;height:20px}
+.tt{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tt>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;min-height:64px}
+.tt .hd{min-height:0;background:var(--soft);font-weight:600;font-size:14px;display:flex;flex-direction:column}
+.tt .hd b{font-weight:400;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.tt .hd.now{background:var(--g);color:#fff}.tt .hd.now b{color:#d9ebe1}
+.tt .cell.now{background:color-mix(in srgb,var(--y) 10%,var(--bg))}
+.pt{display:flex;flex-direction:column;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pt b{font-size:18px;color:var(--ink);line-height:1.1}
+.pt small{font-size:12px;margin-top:4px}
+.cell{display:grid;gap:6px;align-content:start}
+.ev{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;border:1px solid var(--line);border-left:4px solid var(--g);background:var(--bg);border-radius:8px;padding:7px 9px;font-size:13px;line-height:1.3;min-height:44px}
+.ev.a{border-left-color:var(--y)}
+.ev:hover,.ev.sel{border-color:var(--g)}
+.ev.a.sel,.ev.a:hover{border-color:#c99a00}
+.ev .et{font-weight:600;color:var(--g)}
+.ev.a .et{color:light-dark(#7a5c00,#f4c21b)}
+.ev .eg{font-weight:700;font-size:14px}
+.ev .es{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .er{color:var(--mut)}
+.tl2{display:none}
+@media(max-width:860px){.tt{display:none}.tl2{display:grid;gap:16px}
+.tl2 h3{font-size:17px;margin:0 0 8px}.tl2 h3.now{color:var(--g)}
+.tl2 .li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;margin-bottom:8px}
+.lt{display:flex;flex-direction:column;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.lt b{font-size:18px;color:var(--ink)}}
+select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;min-height:40px;font-size:15px}
+</style>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const TOPICS=[
+{id:1,uz:"Oʻzbekiston Respublikasi bojxona tizimida bojxona nazoratining texnika vositalarini qoʻllashni tashkil etish amaliyoti, ularning ahamiyati va asosiy vazifalari",ru:"Технические средства, применяемые в таможенных органах Республики Узбекистан, значение и назначение технических средств",d:"Nazoratning texnik vositalari haqida tushuncha. Bojxona texnikasi. Bojxona tizimida texnika vositalarining tutgan oʻrni va ahamiyati. Qoʻllashning qonuniy asoslari."},
+{id:2,uz:"Bojxona xizmatida qoʻllaniladigan bojxona nazoratining texnika vositalarining turlari",ru:"Виды технических средств, применяемых таможенными службами. Охрана труда и техническая безопасность",d:"Texnika vositalari qoʻllanadigan tezkor vazifalar klassifikatsiyasi. Vazifalarga qarab sinflari, joylarda qoʻllash. Mehnat va texnika xavfsizligini taʼminlash."},
+{id:3,uz:"Qidiruvning texnik vositalari",ru:"Технические средства поиска",d:"Metallodetektorlar — portativ, statsionar va qoʻlda olib yuriladigan. Koʻrik oynalari, endoskoplar-boroskoplar, fleksoskoplar. Elektr fonarlar, koʻrik shuplari. Baster qurilmasi. Lazerli masofa oʻlchovchi. Narkotik va portlovchi moddalarni aniqlovchi tizim."},
+{id:4,uz:"Qiyoslashning texnik vositalari",ru:"Технические средства идентификации",d:"Ultrabinafsha yoritgich. Valyuta detektori. Metall va qorishmalarning portativ analizatori. Elektrokimyoviy metall detektori. Ekspress-analiz uchun kimyoviy reaktivlar toʻplami. Elektron tarozilar."},
+{id:5,uz:"Radiatsion nazoratning texnik vositalari",ru:"Радиационный контроль",d:"Radioaktivlikning kashf etilishi. Alfa, beta va gamma nurlanishlar, biologik taʼsiri. Radiatsiyaviy nazorat tartibi. Portativ qurilmalar, radiatsiyaviy peydjer. MKS-A03 radiometr-spektrometri, IdentiFINDER portativ spektrometri."},
+{id:6,uz:"Bojxona organlarining aloqa vositalari",ru:"Технические средства оперативной связи, применяемые таможенными органами",d:"Tezkor aloqa vositalari. Aloqa orqali boshqarish, maqsadi va funksiyalari. Radiotoʻlqinlarning diapazonlarga boʻlinishi. Radiostansiyalar, radioaloqa vositalarining turlari."},
+{id:7,uz:"Tovushni yozuvchi va tasvirga oluvchi texnik vositalar — hujjatlashtirishning texnik vositalari",ru:"Технические средства аудио- и видеофиксации",d:"Operativ suratga va tasvirga olish, vazifalari. Raqamli fotoapparat, diktofon, videokamera va boshqalar."},
+{id:8,uz:"Audio va video maʼlumotlarni nazorat qilishning texnik vositalari",ru:"Технические средства проверки аудио- и видеоинформации",d:"Audio-video maʼlumotlarni nazorat qilish. Maʼlumot tashuvchilar: kassetalar, kompakt-disk, fleshka va vinchesterlardagi maʼlumotlarni nazorat qilish vositalari."},
+{id:9,uz:"Bojxona nazoratida qoʻllaniladigan rentgen qurilmalari",ru:"Рентгеновские приборы, используемые в таможенном контроле",d:"Rentgen qurilmalarining turlari, tuzilishi va ishlash prinsipi. Radiatsion xavfsizlik. Yuk mashinalari, konteynerlar va temir yoʻl transportini koʻrikdan oʻtkazuvchi komplekslar. Organik va noorganik predmetlar. Rentgen tasvirini tahlil qilish."},
+{id:10,uz:"Vizual kuzatishning texnika vositalari va ularni bojxona nazoratida qoʻllash",ru:"Технические средства визуального наблюдения и их применение при таможенном контроле",d:"Optiko-mexanik qurilmalar. Qorongʻida koʻrish qurilmalari. Televizion kuzatuv tizimlari."}
+];
+
+const Q=(q,o,a)=>({q,o,a});
+const BANK={
+3:[Q("Quyidagilardan qaysi biri qidiruvning texnik vositalariga kirmaydi?",["Valyuta detektori","Metallodetektor","Endoskop","Koʻrik oynasi"],0),
+Q("Yoqilgʻi baki yoki devor ichi kabi yopiq boʻshliqlarni ichidan koʻrish uchun qaysi optik asbob qoʻllaniladi?",["Endoskop","Ultrabinafsha yoritgich","Dozimetr","Elektron tarozi"],0),
+Q("Egiluvchan tolali optik koʻrik asbobi qanday ataladi?",["Fleksoskop","Spektrometr","Radiometr","Peydjer"],0),
+Q("Oʻquv dasturiga koʻra metallodetektorlar qanday turlarga boʻlinadi?",["Portativ, statsionar va qoʻlda olib yuriladigan","Faqat statsionar","Optik va akustik","Alfa va gamma"],0),
+Q("Baster qurilmasi qidiruvda nima uchun ishlatiladi?",["Zichlik farqi orqali yashirin boʻshliq va qatlamlarni aniqlash","Radiatsiya darajasini oʻlchash","Banknota aslligini tekshirish","Radioaloqani taʼminlash"],0),
+Q("Lazerli masofa oʻlchovchi qurilma qidiruvda qanday yordam beradi?",["Ichki va tashqi oʻlchamlarni solishtirib, yashirin boʻshliqni topishga","Metall qotishmasini aniqlashga","Yuk vaznini oʻlchashga","Tasvirni yozib olishga"],0),
+Q("Koʻrik shupi (zond) asosan nima uchun qoʻllaniladi?",["Sochiluvchan va yumshoq yuklar ichini tekshirish","Hujjatlarni UB nurda tekshirish","Radioaktiv manbani aniqlash","Videokuzatuv"],0),
+Q("Koʻrik oynasi qaysi joylarni koʻzdan kechirishga moʻljallangan?",["Transport vositasining tagi va borish qiyin joylar","Yukning kimyoviy tarkibi","Banknota himoya belgilari","Radio chastotalar"],0),
+Q("Oʻquv dasturida narkotik va portlovchi moddalarni aniqlovchi tizim qaysi mavzuda koʻrib chiqiladi?",["Qidiruvning texnik vositalari","Aloqa vositalari","Vizual kuzatish vositalari","Hujjatlashtirish vositalari"],0),
+Q("Qidiruv jarayonida elektr fonar nima uchun zarur?",["Yoritilmagan boʻshliq va joylarni koʻzdan kechirish uchun","Lyuminessent himoya belgilarini koʻrish uchun","Masofani oʻlchash uchun","Dozani hisoblash uchun"],0)],
+4:[Q("Ultrabinafsha yoritgich qaysi maqsadda qoʻllaniladi?",["Banknota va aksiz markalaridagi lyuminessent himoya elementlarini tekshirish","Yashirin boʻshliqni topish","Yuk vaznini aniqlash","Radiatsiyani oʻlchash"],0),
+Q("Valyuta detektori qaysi guruh vositalariga kiradi?",["Qiyoslash (identifikatsiya) vositalari","Qidiruv vositalari","Aloqa vositalari","Vizual kuzatish vositalari"],0),
+Q("Elektrokimyoviy metall detektori nimani aniqlaydi?",["Qimmatbaho, rangli va qora metallar hamda qotishmalarni","Narkotik moddalarni","Radioaktiv izotoplarni","Yashirin boʻshliqlarni"],0),
+Q("Tovar va transport vositalarining vaznini aniqlash uchun qaysi vosita qoʻllaniladi?",["Elektron tarozi","Endoskop","Spektrometr","Fleksoskop"],0),
+Q("Moddani joyida ekspress-analiz qilish uchun nimadan foydalaniladi?",["Kimyoviy reaktivlar toʻplamidan","Koʻrik oynasidan","Radiostansiyadan","Videokameradan"],0),
+Q("Metall va qorishmalarning portativ analizatori qaysi vositalar guruhiga kiradi?",["Qiyoslash vositalari","Qidiruv vositalari","Hujjatlashtirish vositalari","Aloqa vositalari"],0),
+Q("Banknotani UB nurda tekshirganda nima kuzatiladi?",["Himoya tolalari va belgilarining yorugʻlanishi","Qogʻozning vazni","Metall tarkibi","Radiatsiya darajasi"],0),
+Q("Qiyoslashning texnik vositalari asosan qaysi vazifani hal qiladi?",["Tovar va hujjatlarning haqiqiyligi va deklaratsiyaga mosligini aniqlash","Yashirin boʻshliqlarni topish","Radioaloqa oʻrnatish","Hududni kuzatish"],0),
+Q("Quyidagilardan qaysi biri qiyoslash vositasi emas?",["Endoskop","Valyuta detektori","UB yoritgich","Elektron tarozi"],0),
+Q("Zamonaviy valyuta detektorlari banknotalarni qaysi belgilar boʻyicha tekshiradi?",["Ultrabinafsha, magnit va infraqizil belgilar","Faqat vazni boʻyicha","Faqat rangi boʻyicha","Radioaktivligi boʻyicha"],0)],
+5:[Q("Radioaktivlikni kim kashf etgan?",["Anri Bekkerel","Vilgelm Rentgen","Nils Bor","Isaak Nyuton"],0),
+Q("Qaysi nurlanish eng yuqori oʻtuvchanlikka ega?",["Gamma","Alfa","Beta","Barchasi bir xil"],0),
+Q("Alfa zarrachalarni nima toʻxtata oladi?",["Qogʻoz varagʻi","Faqat qalin qoʻrgʻoshin","Faqat beton devor","Hech narsa toʻxtatmaydi"],0),
+Q("Beta nurlanish nimadan iborat?",["Elektronlar (pozitronlar) oqimidan","Geliy yadrolaridan","Elektromagnit toʻlqinlardan","Neytronlardan"],0),
+Q("IdentiFINDER qanday asbob?",["Radionuklidni aniqlovchi portativ gamma-spektrometr","Metallodetektor","Valyuta detektori","Videokamera"],0),
+Q("Oʻquv dasturiga koʻra MKS-A03 qanday qurilma?",["Universal portativ radiometr-spektrometr","Elektron tarozi","Radiostansiya","Endoskop"],0),
+Q("Radiatsiyaviy peydjerning asosiy vazifasi nima?",["Inspektorni radiatsiya darajasi oshgani haqida ogohlantirish","Yukni oʻlchash","Hujjatni tekshirish","Aloqa oʻrnatish"],0),
+Q("Transport va yoʻlovchilarni chegarada uzluksiz tekshiruvchi statsionar radiatsion nazorat tizimi qanday ataladi?",["Portal monitor","Endoskop","Fleksoskop","Koʻrik shupi"],0),
+Q("Ekvivalent dozaning SI tizimidagi birligi qaysi?",["Zivert","Bekkerel","Grey","Rentgen"],0),
+Q("Spektrometrning oddiy dozimetrdan asosiy farqi nimada?",["Radionuklid turini aniqlay oladi","Faqat haroratni oʻlchaydi","Faqat vaznni oʻlchaydi","Farqi yoʻq"],0)],
+9:[Q("Ikki energiyali rentgen tasvirida organik moddalar odatda qaysi rangda koʻrinadi?",["Toʻq sariq","Koʻk","Yashil","Qizil"],0),
+Q("Metallar (noorganik moddalar) rentgen tasvirida odatda qaysi rangda boʻladi?",["Koʻk","Toʻq sariq","Pushti","Sariq"],0),
+Q("Aralash (organik va noorganik) moddalar odatda qaysi rangda koʻrinadi?",["Yashil","Koʻk","Toʻq sariq","Oq"],0),
+Q("Rentgen nuri oʻta olmagan juda zich hudud tasvirda qanday koʻrinadi?",["Qora","Oq","Yashil","Toʻq sariq"],0),
+Q("Inspeksion-koʻrik majmualari nimani tekshirish uchun moʻljallangan?",["Yuk mashinalari, konteynerlar va temir yoʻl vagonlarini","Faqat qoʻl yukini","Faqat pochta xatlarini","Faqat yoʻlovchilarni"],0),
+Q("Qoʻl yuki va bagajni tekshirishda qaysi qurilma qoʻllaniladi?",["Tunnel turidagi rentgen-televizion introskop","Portal monitor","Elektron tarozi","Radiostansiya"],0),
+Q("Ikki energiyali rentgen tizimining asosiy afzalligi nima?",["Moddalarni effektiv atom raqami boʻyicha rang bilan ajratish","Tasvirni tezroq chop etish","Radiatsiyani butunlay yoʻq qilish","Yuk vaznini oʻlchash"],0),
+Q("Simfox dasturi nima uchun moʻljallangan?",["Rentgen tasvirini tahlil qilishni oʻrgatuvchi simulyator","Radiatsiya dozasini hisoblash","Radioaloqa","Hujjat aylanishi"],0),
+Q("Rentgen qurilmasida nurlanish qachon hosil boʻladi?",["Faqat rentgen trubkasi yuqori kuchlanishda ishlaganda","Doimo, qurilma oʻchiq boʻlsa ham","Faqat tasvir saqlanganda","Faqat monitor yonganda"],0),
+Q("Rentgen tasvirini tahlil qilishda inspektor birinchi navbatda nimaga eʼtibor beradi?",["Deklaratsiyaga mos kelmaydigan zichlik, rang va shakl anomaliyalariga","Yuk egasining ismiga","Transport rangiga","Yuk narxiga"],0)]
+};
+
+const seq={yK:[1,2,3,3,4,4,5,5,5],bK:[1,2,3,3,3,4,4,4,5,5,5,5,5,6,7,7],yB:[6,7,8,9,9,9,9,9,10],bB:[8,9,9,9,9,9,9,10]};
+const MT={
+yK:[["Bojxona tizimida texnika vositalarini qoʻllashning zarurati",4,1],["Xorijiy davlatlar bojxona xizmatidagi texnika vositalarining turlari",2,2],["Qidiruv vositalarida mustaqil topshiriqlar",4,3],["Qiyoslash vositalarida mustaqil topshiriqlar",2,4]],
+bK:[["Bojxona tizimida texnika vositalarini qoʻllashning zarurati",4,1],["Xorijiy davlatlar bojxona xizmatidagi texnika vositalarining turlari",2,2],["Qidiruv vositalarida mustaqil topshiriqlar",4,3],["Qiyoslash vositalarida mustaqil topshiriqlar",4,4],["Radioaktiv nurlanishning taʼsiri, himoya usullari, zamonaviy radiatsion nazorat qurilmalari",6,5]],
+yB:[["Aloqa vositalari bilan ishlash",4,6],["Tovushni yozuvchi va tasvirga oluvchi vositalar",2,7],["Simfox: qoʻl yuki va bagajda yashirilgan predmetlarni aniqlash",4,9],["Simfox: yuk transportida yashirilgan predmetlarni aniqlash",2,9]],
+bB:[["Simfox: qoʻl yuki va bagajda yashirilgan predmetlarni aniqlash",6,9],["Simfox: yuk transportida yashirilgan predmetlarni aniqlash",4,9]]};
+const SEM={K:{name:"Kuzgi 2026/2027",start:[2026,9,14]},B:{name:"Bahorgi",start:[2027,2,15]}};
+const G=[
+{id:"YUP-125",yo:"Yurisprudensiya",k:2,til:"uz",sm:"K",h:[18,18,12],s:"yK"},
+{id:"BI-224",yo:"Bojxona ishi",k:3,til:"uz",sm:"K",h:[32,32,20],s:"bK"},
+{id:"BI-324",yo:"Bojxona ishi",k:3,til:"uz",sm:"K",h:[32,32,20],s:"bK"},
+{id:"BI-424",yo:"Bojxona ishi",k:3,til:"uz",sm:"K",h:[32,32,20],s:"bK"},
+{id:"BI-524",yo:"Bojxona ishi (rus guruhi)",k:3,til:"ru",sm:"K",h:[32,32,20],s:"bK"},
+{id:"YUP-124",yo:"Yurisprudensiya",k:2,til:"uz",sm:"B",h:[18,18,12],s:"yB"},
+{id:"BI-223",yo:"Bojxona ishi",k:3,til:"uz",sm:"B",h:[16,16,10],s:"bB"},
+{id:"BI-323",yo:"Bojxona ishi",k:3,til:"uz",sm:"B",h:[16,16,10],s:"bB"},
+{id:"BI-423",yo:"Bojxona ishi",k:3,til:"uz",sm:"B",h:[16,16,10],s:"bB"},
+{id:"BI-523",yo:"Bojxona ishi (rus guruhi)",k:3,til:"ru",sm:"B",h:[16,16,10],s:"bB"}];
+for(const g of G)g.sem=SEM[g.sm].name;
+const PARA=[["09:00","10:20"],["10:30","11:50"],["12:00","13:20"],["15:00","16:20"],["16:30","17:00"]];
+const DAYS=["Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
+const MB="112 mb";
+// Kuzgi: "2-KURS" va "3-KURS DARS JADVALI (30.11.2026-yil holatiga)" dan U. Ibrohimov darslari. Bahorgi: namuna.
+// it: "m" maʼruza, "a" amaliy, "ma" maʼruza va amaliy navbatma-navbat (jadvalda "Maʼruza/Seminar").
+const CL=[
+{id:"k-yup125",lbl:"Maʼruza/Seminar",it:"ma",sm:"K",gr:["YUP-125"],s:"yK",sl:[[3,0]],room:MB,real:1},
+{id:"k-m-bi",lbl:"Maʼruza",it:"m",sm:"K",gr:["BI-224","BI-324","BI-424"],s:"bK",sl:[[0,2],[1,1]],room:"201 aud",real:1},
+{id:"k-m-bi5",lbl:"Maʼruza",it:"m",sm:"K",gr:["BI-524"],s:"bK",sl:[[0,3],[1,2]],room:MB,real:1},
+{id:"k-a-224",lbl:"Amaliy",it:"a",sm:"K",gr:["BI-224"],s:"bK",sl:[[3,2],[5,1]],room:MB,real:1},
+{id:"k-a-324",lbl:"Amaliy",it:"a",sm:"K",gr:["BI-324"],s:"bK",sl:[[2,2],[5,0]],room:MB,real:1},
+{id:"k-a-424",lbl:"Amaliy",it:"a",sm:"K",gr:["BI-424"],s:"bK",sl:[[1,3],[5,2]],room:MB,real:1},
+{id:"k-a-524",lbl:"Amaliy",it:"a",sm:"K",gr:["BI-524"],s:"bK",sl:[[3,1],[4,3]],room:MB,real:1},
+{id:"b-yup",lbl:"Maʼruza/Seminar",it:"ma",sm:"B",gr:["YUP-124"],s:"yB",sl:[[0,0]],room:MB},
+{id:"b-m-bi",lbl:"Maʼruza",it:"m",sm:"B",gr:["BI-223","BI-323","BI-423"],s:"bB",sl:[[2,1]],room:"201 aud"},
+{id:"b-m-bi5",lbl:"Maʼruza",it:"m",sm:"B",gr:["BI-523"],s:"bB",sl:[[1,2]],room:MB},
+{id:"b-a-223",lbl:"Amaliy",it:"a",sm:"B",gr:["BI-223"],s:"bB",sl:[[3,0]],room:MB},
+{id:"b-a-323",lbl:"Amaliy",it:"a",sm:"B",gr:["BI-323"],s:"bB",sl:[[3,1]],room:MB},
+{id:"b-a-423",lbl:"Amaliy",it:"a",sm:"B",gr:["BI-423"],s:"bB",sl:[[4,0]],room:MB},
+{id:"b-a-523",lbl:"Amaliy",it:"a",sm:"B",gr:["BI-523"],s:"bB",sl:[[4,2]],room:MB}];
+const SEMEND={K:[2026,12,21],B:[2027,5,31]}; // taxminiy: fan shu hafta tugaydi deb hisoblanadi
+
+const KEY="bntv-demo-v1";
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){st=null}
+if(!st||!st.mat){st={mat:{},cfg:{},att:{}};for(const t of TOPICS){st.mat[t.id]={lec:"",video:"",slides:[],q:{uz:(BANK[t.id]||[]).map(x=>({...x,o:[...x.o]})),ru:[]}}}}
+st.slots=st.slots||{};st.start=st.start||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let role="T",gi=1,cur=null,tab="lec",stuTopic=null,run=null,flash="",view="jad",wk=null,onlyG=false;
+const slots=c=>(st.slots[c.id]||c.sl).map(x=>[...x]);
+const items=c=>{const q=seq[c.s];return c.it==="ma"?q.flatMap(t=>[{tid:t,ty:"m"},{tid:t,ty:"a"}]):q.map(t=>({tid:t,ty:c.it}))};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function firstDay(c){if(st.start&&st.start[c.id]){const [y,m,d]=st.start[c.id].split("-").map(Number);return new Date(y,m-1,d)}const it=items(c).length,wks=Math.ceil(it/slots(c).length),e=SEMEND[c.sm],end=new Date(e[0],e[1]-1,e[2]);const s=addD(monday(end),-(wks-1)*7),s0=semStart(c.sm);return s<s0?s0:s}
+const semStart=sm=>{const a=SEM[sm].start;return new Date(a[0],a[1]-1,a[2])};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return addD(x,-((x.getDay()+6)%7))};
+function clsEvents(c){const its=items(c),sl=slots(c).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),f=firstDay(c),out=[],cnt={m:0,a:0};let w=monday(f);for(let k=0;out.length<its.length&&k<60;k++,w=addD(w,7))for(const [wd,p] of sl){const d=addD(w,wd);if(d<f||out.length>=its.length)continue;const x=its[out.length];cnt[x.ty]++;out.push({c,tid:x.tid,ty:x.ty,n:cnt[x.ty],date:d,p})}return out}
+function semEvents(sm){return CL.filter(c=>c.sm===sm).flatMap(clsEvents)}
+const grp=()=>G[gi];
+const cfg=id=>st.cfg[grp().id+"-"+id]||{min:60,att:2,max:2};
+const qs=id=>st.mat[id].q[grp().til]||[];
+const ttl=t=>grp().til==="ru"?t.ru:t.uz;
+const fmt=d=>String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0");
+function sessions(ty="m"){const g=grp();return CL.filter(c=>c.gr.includes(g.id)).flatMap(clsEvents).filter(e=>e.ty===ty).map(e=>({tid:e.tid,n:e.n,date:fmt(e.date),ty}))}
+const chips=tid=>sessions("m").filter(s=>s.tid===tid).map(s=>`<span class="chip">${s.n}-maʼruza · ${s.date}</span>`).join("")+sessions("a").filter(s=>s.tid===tid).map(s=>`<span class="chip am">${s.n}-amaliy · ${s.date}</span>`).join("");
+function topicsOfGroup(){const ids=[...new Set(seq[grp().s])];return ids.map(id=>TOPICS.find(t=>t.id===id))}
+function status(id){const m=st.mat[id],n=qs(id).length;return{lec:!!m.lec.trim(),vid:!!m.video,sl:m.slides.length>0,n}}
+function dots(id){const s=status(id);return `<span class="dot ${s.lec?"on":""}">Matn</span><span class="dot ${s.vid?"on":""}">Video</span><span class="dot ${s.sl?"on":""}">Taqdimot</span><span class="dot ${s.n>=10?"on":s.n?"half":""}">Test ${s.n}/10</span>`}
+
+function header(){
+  $("gSel").innerHTML=G.map((g,i)=>`<option value="${i}" ${i===gi?"selected":""}>${esc(g.id)} · ${esc(g.sem)}</option>`).join("");
+  const g=grp();
+  $("ginfo").innerHTML=`<span><b>${esc(g.yo)}</b>, ${g.k}-kurs</span><span>Semestr: <b>${esc(g.sem)}</b></span><span>Maʼruza <b>${g.h[0]}</b> · Amaliy <b>${g.h[1]}</b> · MT <b>${g.h[2]}</b> soat</span><span>Taʼlim tili: <b>${g.til==="ru"?"rus":"oʻzbek"}</b></span><span>Oʻqituvchi: <b>U. Ibraximov</b></span>`;
+  $("rT").setAttribute("aria-pressed",role==="T");$("rS").setAttribute("aria-pressed",role==="S");
+}
+
+function render(){header();if(role==="T")renderT();else renderS()}
+
+const subnav=()=>`<nav class="subnav" aria-label="Oʻqituvchi boʻlimlari"><button data-view="jad" aria-current="${view==="jad"}">Dars jadvali</button><button data-view="top" aria-current="${view==="top"}">Mavzular va materiallar</button></nav>`;
+
+function renderJad(){
+  const sm=grp().sm,s0=semStart(sm),all=semEvents(sm),today=new Date();
+  const last=all.reduce((m,e)=>e.date>m?e.date:m,s0);
+  if(!wk||wk<monday(s0)||wk>monday(last))wk=(today>=s0&&today<=addD(last,6))?monday(today):monday(s0);
+  const we=addD(wk,5),wkNo=Math.round((wk-monday(s0))/6048e5)+1,wkTot=Math.round((monday(last)-monday(s0))/6048e5)+1;
+  const ev=all.filter(e=>e.date>=wk&&e.date<=addD(we,1)&&(!onlyG||e.c.gr.includes(grp().id)));
+  const used=[...new Set(ev.map(e=>e.p))].sort((a,b)=>a-b),rows=used.length?used:[0,1,2];
+  const card=e=>{const t=TOPICS.find(x=>x.id===e.tid),gid=e.c.gr[0],ru=G.find(g=>g.id===gid).til==="ru",sel=e.c.gr.includes(grp().id);return `<button class="ev ${e.ty} ${sel?"sel":""}" data-ev="${esc(gid)}|${e.tid}"><span class="et">${e.ty==="m"?"Maʼruza":"Amaliy"} · ${e.n}-${e.ty==="m"?"maʼruza":"mashgʻulot"}${e.c.it==="ma"?" (navbatma-navbat)":""}</span><span class="eg">${esc(e.c.gr.join(", "))}</span><span class="es">${e.tid}-mavzu. ${esc(ru?t.ru:t.uz)}</span><span class="er">${esc(e.c.room)}</span></button>`};
+  const isT=i=>same(addD(wk,i),today);
+  const grid=`<div class="tt" style="grid-template-columns:76px repeat(6,minmax(0,1fr))"><div class="hd"></div>${DAYS.map((d,i)=>`<div class="hd ${isT(i)?"now":""}">${d}<b>${fmt(addD(wk,i))}</b></div>`).join("")}${rows.map(p=>`<div class="pt"><b>${PARA[p][0]}</b>${PARA[p][1]}<small>${p+1}-juftlik</small></div>${DAYS.map((_,i)=>`<div class="cell ${isT(i)?"now":""}">${ev.filter(e=>e.p===p&&same(e.date,addD(wk,i))).map(card).join("")}</div>`).join("")}`).join("")}</div>`;
+  const list=`<div class="tl2">${DAYS.map((d,i)=>{const de=ev.filter(e=>same(e.date,addD(wk,i))).sort((a,b)=>a.p-b.p);return de.length?`<section><h3 class="${isT(i)?"now":""}">${d}, ${fmt(addD(wk,i))}${isT(i)?" · bugun":""}</h3>${de.map(e=>`<div class="li"><span class="lt"><b>${PARA[e.p][0]}</b>${PARA[e.p][1]}</span>${card(e)}</div>`).join("")}</section>`:""}).join("")||`<p class="empty">Bu haftada dars yoʻq.</p>`}</div>`;
+  const tod=all.filter(e=>same(e.date,today)).sort((a,b)=>a.p-b.p);
+  const hrs=ev.length*2,nm=ev.filter(e=>e.ty==="m").length;
+  const cfgT=`<details><summary>Jadvalni sozlash</summary><div class="scroll" style="margin-top:10px"><table><thead><tr><th>Mashgʻulot</th><th>Guruh</th><th>Haftalik darslar</th><th>Birinchi dars</th></tr></thead><tbody>${CL.filter(c=>c.sm===sm).map(c=>`<tr><td>${esc(c.lbl)}${c.real?"":" <small class=\"note\">(namuna)</small>"}</td><td>${esc(c.gr.join(", "))}<br><small class="note">${esc(c.room)}</small></td><td>${slots(c).map((x,k)=>`<div style="display:flex;gap:6px;flex-wrap:wrap;margin:2px 0"><select data-sw="${c.id}|${k}" aria-label="Kun">${DAYS.map((d,i)=>`<option value="${i}" ${i===x[0]?"selected":""}>${d}</option>`).join("")}</select><select data-sp="${c.id}|${k}" aria-label="Juftlik">${PARA.slice(0,4).map((p,i)=>`<option value="${i}" ${i===x[1]?"selected":""}>${["I","II","III","IV"][i]} · ${p[0]}</option>`).join("")}</select></div>`).join("")}</td><td><input type="date" data-fd="${c.id}" value="${iso(firstDay(c))}" aria-label="Birinchi dars sanasi" style="min-width:150px"></td></tr>`).join("")}</tbody></table></div><p class="note">Birinchi dars sanasini oʻzgartirsangiz, mavzular tartibi va dars sanalari shunga qarab qayta hisoblanadi.</p></details>`;
+  $("app").innerHTML=subnav()+`<div class="jh"><div><h2>Dars jadvali</h2><p class="note" style="margin:2px 0 0">${esc(SEM[sm].name)} · ${wkNo}-hafta / ${wkTot} · ${fmt(wk)} – ${fmt(we)}</p></div><div class="bar" style="margin:0"><button class="btn gh sm" id="wPrev" aria-label="Oldingi hafta">← Oldingi</button><button class="btn gh sm" id="wNow">Joriy hafta</button><button class="btn gh sm" id="wNext" aria-label="Keyingi hafta">Keyingi →</button></div></div>
+  <div class="jsum"><div class="today"><b>Bugun, ${fmt(today)}</b>${tod.length?tod.map(e=>`<span>${PARA[e.p][0]} · ${e.ty==="m"?"maʼruza":"amaliy"} · ${esc(e.c.gr.join(", "))} · ${e.tid}-mavzu</span>`).join(""):`<span>${today>=s0&&today<=addD(last,6)?"Bugun dars yoʻq":"Bu semestr hali boshlanmagan yoki tugagan"}</span>`}</div><div class="wst"><span><b>${ev.length}</b> mashgʻulot</span><span><b>${hrs}</b> soat</span><span><b>${nm}</b> maʼruza · <b>${ev.length-nm}</b> amaliy</span></div><label class="chk"><input type="checkbox" id="onlyG" ${onlyG?"checked":""}> Faqat ${esc(grp().id)}</label></div>
+  ${grid}${list}<p class="note">Darsni bossangiz, oʻsha guruh va mavzuning materiallari ochiladi. Kuzgi kunlar, juftliklar va auditoriyalar 2 va 3-kurs dars jadvalidan (30.11.2026 holatiga), mavzular tartibi kalendar rejangizdan. Har bir fan qaysi sanadan boshlangani taxminiy, «Jadvalni sozlash»da aniqlashtiring. Bahorgi jadval namuna.</p>${cfgT}`;
+}
+
+function renderT(){
+  if(view==="jad")return renderJad();
+  const tops=topicsOfGroup();if(!cur||!tops.find(t=>t.id===cur))cur=tops[0].id;
+  const ss=sessions(),sa=sessions("a");
+  const mtl=MT[grp().s].map(m=>`<li>${esc(m[0])} <small>· ${m[1]} soat · ${m[2]}-mavzudan keyin</small></li>`).join("");
+  $("app").innerHTML=subnav()+`<div class="grid"><aside class="side"><h2>Mavzular</h2><ul class="tl">${tops.map(t=>{const c=ss.filter(s=>s.tid===t.id).length,ca=sa.filter(s=>s.tid===t.id).length;return `<li><button data-t="${t.id}" aria-current="${t.id===cur}"><span class="n">${t.id}</span><span class="t">${esc(ttl(t))}</span><span class="m"><span>${c} maʼruza · ${ca} amaliy</span>${dots(t.id)}</span></button></li>`}).join("")}</ul>
+  <div class="mt"><h3>Mustaqil taʼlim topshiriqlari</h3><ol>${mtl}</ol></div></aside>
+  <section class="main">${editor()}</section></div>`;
+}
+
+function editor(){
+  const t=TOPICS.find(x=>x.id===cur),m=st.mat[cur],ss=sessions().filter(s=>s.tid===cur);
+  const tabs=[["lec","Maʼruza matni"],["vid","Video"],["sl","Taqdimot"],["test","Test"],["res","Natijalar"]];
+  let body="";
+  if(tab==="lec")body=`<div class="dastur"><b>Oʻquv dasturdagi mazmun</b>${esc(t.d)}</div><label class="lbl" for="lecTx">Maʼruza matni${grp().til==="ru"?" (rus tilida)":""}</label><textarea id="lecTx" placeholder="Maʼruza matnini shu yerga joylang yoki .txt fayl yuklang">${esc(m.lec)}</textarea><div class="bar"><button class="btn" id="lecSave">Saqlash</button><label class="btn gh" for="lecFile" style="display:inline-flex;align-items:center">Fayldan yuklash (.txt)</label><input type="file" id="lecFile" accept=".txt,text/plain" hidden><span class="okm" id="msg">${esc(flash)}</span></div><p class="note">Word va PDF fayllarni toʻliq platformada server oʻzi matnga aylantiradi; namunada .txt qabul qilinadi.</p>`;
+  if(tab==="vid")body=`<label class="lbl" for="vidUrl">YouTube havolasi</label><input type="url" id="vidUrl" value="${esc(m.video)}" placeholder="https://youtu.be/..."><div class="bar"><button class="btn" id="vidSave">Saqlash</button><label class="btn gh" for="vidFile" style="display:inline-flex;align-items:center">MP4 fayl tanlash</label><input type="file" id="vidFile" accept="video/mp4,video/webm" hidden><span class="okm">${esc(flash)}</span></div><div id="vidPrev">${m.video?`<p class="note">Talabalar videoni shu havola orqali ochadi: <a href="${esc(m.video)}" target="_blank" rel="noopener">${esc(m.video)}</a></p>`:""}</div><p class="note">Katta videolarni YouTube'ga yopiq havola bilan joylab, shu yerga faqat havolasini qoʻyish serverni yengillashtiradi.</p>`;
+  if(tab==="sl")body=`<div class="box"><label class="lbl" for="slFile">Taqdimot fayli (PPTX yoki PDF)</label><input type="file" id="slFile" accept=".pptx,.ppt,.pdf"><p class="note">Toʻliq platformada PPTX slaydlarga aylantirilib, brauzerda varaqlanadi.</p></div><ul class="flist">${m.slides.map((f,i)=>`<li><span>${esc(f)}</span><button class="btn gh sm" data-dsl="${i}">Oʻchirish</button></li>`).join("")||`<li class="empty">Hali fayl yuklanmagan</li>`}</ul>`;
+  if(tab==="test")body=testEditor();
+  if(tab==="res")body=results();
+  flash="";
+  return `<div class="panel"><div class="ph"><div class="num">${t.id}-mavzu · ${grp().id}</div><h2>${esc(ttl(t))}</h2><div class="sess">${chips(cur)}</div></div><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</div><div class="pb">${body}</div></div>`;
+}
+
+function testEditor(){
+  const c=cfg(cur),list=qs(cur),ball=(c.max/Math.max(list.length,1)).toFixed(2);
+  return `<div class="sets"><div><label class="lbl" for="cMin">Vaqt (daqiqa)</label><input type="number" id="cMin" min="5" max="180" value="${c.min}"></div><div><label class="lbl" for="cAtt">Urinishlar soni</label><input type="number" id="cAtt" min="1" max="5" value="${c.att}"></div><div><label class="lbl" for="cMax">Maksimal ball</label><input type="number" id="cMax" min="1" max="100" step="0.5" value="${c.max}"></div></div>
+  <p class="note" style="margin:-8px 0 14px">${list.length} ta savol · har bir savol ${ball} ball · savollar va javoblar har bir talabaga aralashtirib beriladi</p>
+  ${list.length?"":`<div class="box empty">Bu mavzu uchun ${grp().til==="ru"?"rus tilidagi ":""}savollar hali yoʻq. Quyida qoʻlda qoʻshing yoki Word formatidan import qiling.</div>`}
+  <ol class="ql">${list.map((q,i)=>`<li><div class="qh"><p>${esc(q.q)}</p><button class="btn gh sm" data-dq="${i}" aria-label="${i+1}-savolni oʻchirish">Oʻchirish</button></div><ul>${q.o.map((o,j)=>`<li class="${j===q.a?"c":""}">${esc(o)}${j===q.a?" ✓":""}</li>`).join("")}</ul></li>`).join("")}</ol>
+  <details ${list.length<10?"open":""}><summary>Savol qoʻshish</summary><label class="lbl" for="nq" style="margin-top:10px">Savol matni</label><textarea id="nq" style="min-height:80px"></textarea><div class="opts4">${[0,1,2,3].map(j=>`<label><input type="radio" name="nc" value="${j}" ${j===0?"checked":""} aria-label="${j+1}-variant toʻgʻri"><input type="text" id="no${j}" placeholder="${j+1}-variant${j===0?" (toʻgʻri javobni chapdan belgilang)":""}"></label>`).join("")}</div><div class="bar"><button class="btn" id="addQ">Qoʻshish</button></div><p class="err" id="qErr"></p></details>
+  <details><summary>Word formatidan import</summary><p class="note">Har savol <b>?</b> bilan, toʻgʻri javob <b>+</b> bilan, notoʻgʻrilari <b>−</b> bilan boshlanadi. Word fayldagi matnni nusxalab qoʻying.</p><textarea id="imp" style="min-height:140px;margin-top:8px" placeholder="?Radioaktivlikni kim kashf etgan?&#10;+Anri Bekkerel&#10;-Vilgelm Rentgen&#10;-Nils Bor&#10;-Isaak Nyuton"></textarea><div class="bar"><button class="btn y" id="impB">Import qilish</button><span class="okm">${esc(flash)}</span></div><p class="err" id="impErr"></p></details>
+  <p class="note" style="margin-top:14px">Namuna savollar (3, 4, 5, 9-mavzular) oʻquv dasturdagi mazmun asosida tuzilgan. Ishlatishdan oldin tekshirib chiqing.</p>`;
+}
+
+const NAMES=["Abdullayev S.","Karimova D.","Toshmatov J.","Yusupova M.","Rahimov B.","Ergasheva N.","Qodirov A.","Saidova L.","Nazarov O.","Xolmatova Z.","Islomov F.","Mirzayeva G."];
+function results(){
+  const c=cfg(cur),n=qs(cur).length;if(!n)return `<p class="empty">Test savollari qoʻshilgach, natijalar shu yerda chiqadi.</p>`;
+  let s=(cur*97+gi*31)%2147483647||7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const rows=NAMES.map(nm=>{const a=r()<.12?0:(r()<.45?2:1);let best=null,tm=0;if(a){best=Math.round((5+r()*5))/10*c.max;tm=Math.round(12+r()*40)}return{nm,a,best,tm}});
+  const mine=(st.att[grp().id+"-"+cur]||[]);if(mine.length)rows.unshift({nm:"Siz (talaba koʻrinishidan)",a:mine.length,best:Math.max(...mine.map(x=>x.b)),tm:mine[mine.length-1].tm});
+  const done=rows.filter(x=>x.a),avg=done.length?done.reduce((p,x)=>p+x.best,0)/done.length:0;
+  return `<p class="note" style="margin:0 0 12px">Topshirdi: <b>${done.length}/${rows.length}</b> · oʻrtacha ball: <b>${avg.toFixed(2)}</b> / ${c.max}. Talabalar roʻyxati namuna.</p><div class="scroll"><table><thead><tr><th>Talaba</th><th class="r">Urinish</th><th class="r">Eng yuqori ball</th><th class="r">%</th><th class="r">Vaqt</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.nm)}</td><td class="r">${x.a}/${c.att}</td><td class="r">${x.a?x.best.toFixed(2):"—"}</td><td class="r">${x.a?Math.round(x.best/c.max*100)+"%":"—"}</td><td class="r">${x.a?x.tm+" daq":"—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderS(){
+  if(run)return renderRun();
+  const tops=topicsOfGroup();
+  if(stuTopic&&!tops.find(t=>t.id===stuTopic))stuTopic=null;
+  if(!stuTopic){
+    const tot=tops.length,dn=tops.filter(t=>(st.att[grp().id+"-"+t.id]||[]).length).length;
+    $("app").innerHTML=`<h2 style="font-size:24px;margin:0 0 4px">Mening mavzularim</h2><p class="note" style="margin:0 0 6px">${grp().id} guruhi · ${dn}/${tot} mavzu testi topshirilgan</p><div class="meter" style="max-width:420px"><i style="width:${Math.round(dn/tot*100)}%"></i></div><div class="cards" style="margin-top:16px">${tops.map(t=>{const a=st.att[grp().id+"-"+t.id]||[],c=cfg(t.id),b=a.length?Math.max(...a.map(x=>x.b)):null;return `<button class="card" data-st="${t.id}"><span class="n">${t.id}-mavzu</span><span class="t">${esc(ttl(t))}</span><span class="m">${dots(t.id)}</span><span class="sc">${b!==null?`Test: <b>${b.toFixed(2)}</b> / ${c.max} ball · ${a.length}/${c.att} urinish`:"Test topshirilmagan"}</span></button>`}).join("")}</div>`;
+    return;
+  }
+  const t=TOPICS.find(x=>x.id===stuTopic),m=st.mat[t.id],c=cfg(t.id),a=st.att[grp().id+"-"+t.id]||[],n=qs(t.id).length;
+  const tabs=[["lec","Maʼruza"],["vid","Video"],["sl","Taqdimot"],["test","Test"]];
+  let body="";
+  if(tab==="lec")body=m.lec.trim()?`<div class="lec">${esc(m.lec)}</div>`:`<div class="dastur"><b>Mavzu mazmuni</b>${esc(t.d)}</div><p class="empty">Oʻqituvchi maʼruza matnini hali joylamagan.</p>`;
+  if(tab==="vid")body=m.video?`<p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(m.video)}" target="_blank" rel="noopener">Videoni ochish</a></p><p class="note">${esc(m.video)}</p>`:`<p class="empty">Video hali joylanmagan.</p>`;
+  if(tab==="sl")body=m.slides.length?`<ul class="flist">${m.slides.map(f=>`<li><span>${esc(f)}</span></li>`).join("")}</ul>`:`<p class="empty">Taqdimot hali joylanmagan.</p>`;
+  if(tab==="test"){const left=c.att-a.length,b=a.length?Math.max(...a.map(x=>x.b)):null;
+    body=n?`<div class="tc"><div><div class="note" style="margin:0">Savollar</div><div class="big">${n}</div></div><div><div class="note" style="margin:0">Vaqt</div><div class="big">${c.min}<small style="font-size:15px"> daq</small></div></div><div><div class="note" style="margin:0">Urinishlar</div><div class="big">${a.length}/${c.att}</div></div><div><div class="note" style="margin:0">Natija</div><div class="big">${b!==null?b.toFixed(2):"—"}<small style="font-size:15px"> / ${c.max}</small></div></div></div><div class="bar">${left>0?`<button class="btn y" id="start">${a.length?"Qayta topshirish":"Testni boshlash"}</button>`:`<span class="note">Urinishlar tugagan.</span>`}</div><p class="note">Eng yuqori natija hisobga olinadi. Boshqa oynaga oʻtishlar qayd etiladi.</p>`:`<p class="empty">Bu mavzu uchun test hali tuzilmagan.</p>`}
+  $("app").innerHTML=`<button class="back" id="bk">← Mavzular roʻyxati</button><div class="panel"><div class="ph"><div class="num">${t.id}-mavzu</div><h2>${esc(ttl(t))}</h2><div class="sess">${chips(t.id)}</div></div><div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</div><div class="pb">${body}</div></div>`;
+}
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startRun(){const c=cfg(stuTopic),list=qs(stuTopic);run={tid:stuTopic,i:0,end:Date.now()+c.min*60000,t0:Date.now(),blur:0,items:shuffle(list).map(q=>{const ord=shuffle([0,1,2,3].slice(0,q.o.length));return{q:q.q,o:ord.map(k=>q.o[k]),a:ord.indexOf(q.a),pick:null}}),done:false};tick();renderRun()}
+let timerId=null;
+function tick(){clearInterval(timerId);timerId=setInterval(()=>{if(!run||run.done){clearInterval(timerId);return}const left=run.end-Date.now();if(left<=0){finish();return}const el=$("tmr");if(el)el.textContent=mmss(left)},1000)}
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function finish(){if(!run||run.done)return;const c=cfg(run.tid),ok=run.items.filter(x=>x.pick===x.a).length,b=Math.round(ok/run.items.length*c.max*100)/100;run.done=true;run.ok=ok;run.b=b;const k=grp().id+"-"+run.tid;(st.att[k]=st.att[k]||[]).push({b,tm:Math.max(1,Math.round((Date.now()-run.t0)/60000)),blur:run.blur});save();clearInterval(timerId);renderRun()}
+function renderRun(){
+  const c=cfg(run.tid),t=TOPICS.find(x=>x.id===run.tid);
+  if(run.done){$("app").innerHTML=`<div class="res"><p class="note" style="margin:0 0 8px">${esc(ttl(t))}</p><div class="big">${run.b.toFixed(2)} <span style="font-size:20px;color:var(--mut)">/ ${c.max} ball</span></div><p>${run.ok} ta toʻgʻri javob, ${run.items.length} ta savoldan (${Math.round(run.ok/run.items.length*100)}%).${run.blur?` Boshqa oynaga oʻtishlar: ${run.blur}.`:""}</p><ul class="rv">${run.items.map((x,i)=>`<li><b>${i+1}.</b> ${esc(x.q)}<br>${x.pick===x.a?`<span class="v">✓ ${esc(x.o[x.a])}</span>`:`<span class="x">✗ ${x.pick===null?"Javob berilmagan":esc(x.o[x.pick])}</span><br><span class="v">Toʻgʻri: ${esc(x.o[x.a])}</span>`}</li>`).join("")}</ul><div class="bar"><button class="btn" id="rDone">Mavzuga qaytish</button></div></div>`;return}
+  const it=run.items[run.i],L="ABCD";
+  $("app").innerHTML=`<div class="run"><div class="rh"><div><div class="note" style="margin:0">${t.id}-mavzu testi</div><b>${run.i+1}-savol / ${run.items.length}</b></div><span class="timer" id="tmr" aria-live="off">${mmss(run.end-Date.now())}</span></div><div class="qbox"><h3>${esc(it.q)}</h3><div class="ans">${it.o.map((o,j)=>`<button data-pick="${j}" aria-pressed="${it.pick===j}"><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}</div></div><div class="qnav" aria-label="Savollar">${run.items.map((x,i)=>`<button data-go="${i}" class="${x.pick!==null?"d":""} ${i===run.i?"cur":""}" aria-label="${i+1}-savol">${i+1}</button>`).join("")}</div><div class="bar"><button class="btn gh" id="prev" ${run.i?"":"disabled"}>Oldingi</button><button class="btn gh" id="next" ${run.i<run.items.length-1?"":"disabled"}>Keyingi</button><button class="btn y" id="fin">Testni yakunlash (${run.items.filter(x=>x.pick!==null).length}/${run.items.length})</button></div></div>`;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&run&&!run.done)run.blur++});
+
+function parseImp(tx){const out=[];let c=null;for(const raw of tx.split(/\r?\n/)){const l=raw.trim();if(!l)continue;const h=l[0],v=l.slice(1).trim();if(h==="?"){c={q:v,o:[],a:-1};out.push(c)}else if((h==="+"||h==="-"||h==="−")&&c){if(h==="+"){if(c.a>=0)throw new Error(`“${c.q.slice(0,40)}” savolida bir nechta toʻgʻri javob bor`);c.a=c.o.length}c.o.push(v)}}
+  if(!out.length)throw new Error("Savol topilmadi. Har savol ? belgisi bilan boshlansin.");
+  for(const q of out){if(q.a<0)throw new Error(`“${q.q.slice(0,40)}” savolida toʻgʻri javob (+) yoʻq`);if(q.o.length<2||q.o.length>4)throw new Error(`“${q.q.slice(0,40)}” savolida 2–4 ta variant boʻlishi kerak`)}return out}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,[data-st]");if(!b)return;
+  if(b.id==="rT"){role="T";run=null;render();return}
+  if(b.dataset.view){view=b.dataset.view;render();return}
+  if(b.dataset.ev){const [g,t]=b.dataset.ev.split("|");gi=G.findIndex(x=>x.id===g);cur=+t;tab="lec";view="top";render();try{scrollTo(0,0)}catch(e){}return}
+  if(b.id==="wPrev"){wk=addD(wk,-7);render();return}
+  if(b.id==="wNext"){wk=addD(wk,7);render();return}
+  if(b.id==="wNow"){wk=null;render();return}
+  if(b.id==="rS"){role="S";stuTopic=null;tab="lec";render();return}
+  if(b.dataset.t){cur=+b.dataset.t;render();return}
+  if(b.dataset.tab){tab=b.dataset.tab;render();return}
+  if(b.dataset.st){stuTopic=+b.dataset.st;tab="lec";render();return}
+  if(b.id==="bk"){stuTopic=null;render();return}
+  if(b.id==="lecSave"){st.mat[cur].lec=$("lecTx").value;save();flash="Saqlandi";render();return}
+  if(b.id==="vidSave"){const v=$("vidUrl").value.trim();if(v&&!/^https?:\/\//i.test(v)){flash="";$("vidPrev").innerHTML=`<p class="err">Havola http:// yoki https:// bilan boshlanishi kerak</p>`;return}st.mat[cur].video=v;save();flash="Saqlandi";render();return}
+  if(b.dataset.dsl){st.mat[cur].slides.splice(+b.dataset.dsl,1);save();render();return}
+  if(b.dataset.dq){st.mat[cur].q[grp().til].splice(+b.dataset.dq,1);save();render();return}
+  if(b.id==="addQ"){const q=$("nq").value.trim(),o=[0,1,2,3].map(j=>$("no"+j).value.trim()),a=+document.querySelector("input[name=nc]:checked").value;
+    if(!q){$("qErr").textContent="Savol matnini kiriting";return}if(!o[a]){$("qErr").textContent="Toʻgʻri deb belgilangan variant boʻsh";return}
+    const opts=[],ai=[];o.forEach((x,j)=>{if(x){if(j===a)ai.push(opts.length);opts.push(x)}});if(opts.length<2){$("qErr").textContent="Kamida 2 ta variant kiriting";return}
+    st.mat[cur].q[grp().til].push({q,o:opts,a:ai[0]});save();render();return}
+  if(b.id==="impB"){try{const r=parseImp($("imp").value);st.mat[cur].q[grp().til].push(...r);save();flash=`${r.length} ta savol qoʻshildi`;render()}catch(err){$("impErr").textContent=err.message}return}
+  if(b.id==="start"){startRun();return}
+  if(b.dataset.pick!==undefined&&run){run.items[run.i].pick=+b.dataset.pick;renderRun();return}
+  if(b.dataset.go!==undefined&&run){run.i=+b.dataset.go;renderRun();return}
+  if(b.id==="prev"&&run){run.i--;renderRun();return}
+  if(b.id==="next"&&run){run.i++;renderRun();return}
+  if(b.id==="fin"&&run){finish();return}
+  if(b.id==="rDone"){run=null;tab="test";render();return}
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.id==="gSel"){const o=grp().sm;gi=+el.value;if(grp().sm!==o)wk=null;run=null;stuTopic=null;tab="lec";render();return}
+  if(el.id==="onlyG"){onlyG=el.checked;render();return}
+  if(el.dataset.sw||el.dataset.sp){const [id,k]=(el.dataset.sw||el.dataset.sp).split("|"),c=CL.find(x=>x.id===id),sl=slots(c);sl[+k][el.dataset.sw?0:1]=+el.value;st.slots[id]=sl;save();render();return}
+  if(el.dataset.fd){if(el.value)st.start[el.dataset.fd]=el.value;else delete st.start[el.dataset.fd];save();render();return}
+  if(["cMin","cAtt","cMax"].includes(el.id)){const c={...cfg(cur)};c.min=Math.max(5,+$("cMin").value||60);c.att=Math.max(1,Math.round(+$("cAtt").value||2));c.max=Math.max(1,+$("cMax").value||2);st.cfg[grp().id+"-"+cur]=c;save();render();return}
+  if(el.id==="lecFile"&&el.files[0]){const r=new FileReader();r.onload=()=>{$("lecTx").value=r.result};r.readAsText(el.files[0]);return}
+  if(el.id==="slFile"&&el.files[0]){st.mat[cur].slides.push(el.files[0].name);save();render();return}
+  if(el.id==="vidFile"&&el.files[0]){const u=URL.createObjectURL(el.files[0]);$("vidPrev").innerHTML=`<video controls src="${u}"></video><p class="note">${esc(el.files[0].name)} — namunada video faqat shu oynada koʻrinadi; toʻliq platformada serverga yuklanadi.</p>`;return}
+});
+render();
+}
+</script>
+</body>
+</html>

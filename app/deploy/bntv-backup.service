@@ -1,0 +1,15 @@
+# /etc/systemd/system/bntv-backup.service (bntv-backup.timer ishga tushiradi)
+[Unit]
+Description=BNTV zaxira nusxasi
+
+[Service]
+Type=oneshot
+User=bntv
+Group=bntv
+WorkingDirectory=/opt/bntv/app
+EnvironmentFile=/etc/bntv/bntv.env
+ExecStart=/usr/bin/node scripts/backup.js
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/bntv /var/backups/bntv

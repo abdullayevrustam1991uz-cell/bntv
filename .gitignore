@@ -1,0 +1,12 @@
+# GitHub'ga yuklanmaydi
+# Asl hujjatlar (kalendar rejalar, jadvallar): ilovaga kerak emas, hajmi katta
+materials/
+# Lokal baza, yuklangan fayllar, zaxiralar, kutubxonalar
+app/node_modules/
+app/storage/
+app/backups/
+app/deploy/bntv.env
+# Shaxsiy sozlamalar
+.claude/settings.local.json
+*.log
+docs/_*.pdf

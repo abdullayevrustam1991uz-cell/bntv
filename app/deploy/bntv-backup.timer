@@ -1,0 +1,10 @@
+# /etc/systemd/system/bntv-backup.timer — har kuni 02:30 da zaxira.
+[Unit]
+Description=BNTV kunlik zaxira
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

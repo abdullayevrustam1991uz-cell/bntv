@@ -1,0 +1,256 @@
+[
+  {
+    "guruh": "YUP-125",
+    "yonalish": "Yurisprudensiya",
+    "kurs": 2,
+    "til": "uz",
+    "semestr": "Kuzgi 2026/2027",
+    "soat": {
+      "maruza": 18,
+      "amaliy": 18,
+      "mustaqil": 12
+    },
+    "mavzular_ketma_ketligi": [
+      1,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      5
+    ]
+  },
+  {
+    "guruh": "BI-224",
+    "yonalish": "Bojxona ishi",
+    "kurs": 3,
+    "til": "uz",
+    "semestr": "Kuzgi 2026/2027",
+    "soat": {
+      "maruza": 32,
+      "amaliy": 32,
+      "mustaqil": 20
+    },
+    "mavzular_ketma_ketligi": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      7,
+      7
+    ]
+  },
+  {
+    "guruh": "BI-324",
+    "yonalish": "Bojxona ishi",
+    "kurs": 3,
+    "til": "uz",
+    "semestr": "Kuzgi 2026/2027",
+    "soat": {
+      "maruza": 32,
+      "amaliy": 32,
+      "mustaqil": 20
+    },
+    "mavzular_ketma_ketligi": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      7,
+      7
+    ]
+  },
+  {
+    "guruh": "BI-424",
+    "yonalish": "Bojxona ishi",
+    "kurs": 3,
+    "til": "uz",
+    "semestr": "Kuzgi 2026/2027",
+    "soat": {
+      "maruza": 32,
+      "amaliy": 32,
+      "mustaqil": 20
+    },
+    "mavzular_ketma_ketligi": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      7,
+      7
+    ]
+  },
+  {
+    "guruh": "BI-524",
+    "yonalish": "Bojxona ishi (rus guruhi)",
+    "kurs": 3,
+    "til": "ru",
+    "semestr": "Kuzgi 2026/2027",
+    "soat": {
+      "maruza": 32,
+      "amaliy": 32,
+      "mustaqil": 20
+    },
+    "mavzular_ketma_ketligi": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      7,
+      7
+    ]
+  },
+  {
+    "guruh": "YUP-124",
+    "yonalish": "Yurisprudensiya",
+    "kurs": 2,
+    "til": "uz",
+    "semestr": "Bahorgi",
+    "soat": {
+      "maruza": 18,
+      "amaliy": 18,
+      "mustaqil": 12
+    },
+    "mavzular_ketma_ketligi": [
+      6,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "guruh": "BI-223",
+    "yonalish": "Bojxona ishi",
+    "kurs": 3,
+    "til": "uz",
+    "semestr": "Bahorgi",
+    "soat": {
+      "maruza": 16,
+      "amaliy": 16,
+      "mustaqil": 10
+    },
+    "mavzular_ketma_ketligi": [
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "guruh": "BI-323",
+    "yonalish": "Bojxona ishi",
+    "kurs": 3,
+    "til": "uz",
+    "semestr": "Bahorgi",
+    "soat": {
+      "maruza": 16,
+      "amaliy": 16,
+      "mustaqil": 10
+    },
+    "mavzular_ketma_ketligi": [
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "guruh": "BI-423",
+    "yonalish": "Bojxona ishi",
+    "kurs": 3,
+    "til": "uz",
+    "semestr": "Bahorgi",
+    "soat": {
+      "maruza": 16,
+      "amaliy": 16,
+      "mustaqil": 10
+    },
+    "mavzular_ketma_ketligi": [
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "guruh": "BI-523",
+    "yonalish": "Bojxona ishi (rus guruhi)",
+    "kurs": 3,
+    "til": "ru",
+    "semestr": "Bahorgi",
+    "soat": {
+      "maruza": 16,
+      "amaliy": 16,
+      "mustaqil": 10
+    },
+    "mavzular_ketma_ketligi": [
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  }
+]

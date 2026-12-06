@@ -1,0 +1,12 @@
+{
+  "name": "bntv",
+  "private": true,
+  "description": "Railway kabi xostinglar uchun: ilova app/ ichida, bu fayl faqat qurish va ishga tushirish buyruqlarini beradi.",
+  "engines": {
+    "node": "24"
+  },
+  "scripts": {
+    "build": "npm ci --prefix app --omit=dev",
+    "start": "node app/src/server.js"
+  }
+}

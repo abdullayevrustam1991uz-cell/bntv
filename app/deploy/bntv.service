@@ -1,0 +1,27 @@
+# /etc/systemd/system/bntv.service
+# Ilova /opt/bntv/app da, baza va fayllar /var/lib/bntv da, zaxira /var/backups/bntv da.
+[Unit]
+Description=BNTV o'quv platformasi
+After=network.target
+
+[Service]
+Type=simple
+User=bntv
+Group=bntv
+WorkingDirectory=/opt/bntv/app
+EnvironmentFile=/etc/bntv/bntv.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+# Video yuklash uzoq davom etishi mumkin; to'xtatishda 15 s kutadi.
+TimeoutStopSec=15
+
+# Himoya: ilova faqat o'z papkalariga yoza oladi.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/bntv /var/backups/bntv
+
+[Install]
+WantedBy=multi-user.target

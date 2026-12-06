@@ -1,0 +1,85 @@
+{
+  "yK": [
+    {
+      "topshiriq": "Bojxona tizimida texnika vositalarini qoʻllashning zarurati",
+      "soat": 4,
+      "mavzudan_keyin": 1
+    },
+    {
+      "topshiriq": "Xorijiy davlatlar bojxona xizmatidagi texnika vositalarining turlari",
+      "soat": 2,
+      "mavzudan_keyin": 2
+    },
+    {
+      "topshiriq": "Qidiruv vositalarida mustaqil topshiriqlar",
+      "soat": 4,
+      "mavzudan_keyin": 3
+    },
+    {
+      "topshiriq": "Qiyoslash vositalarida mustaqil topshiriqlar",
+      "soat": 2,
+      "mavzudan_keyin": 4
+    }
+  ],
+  "bK": [
+    {
+      "topshiriq": "Bojxona tizimida texnika vositalarini qoʻllashning zarurati",
+      "soat": 4,
+      "mavzudan_keyin": 1
+    },
+    {
+      "topshiriq": "Xorijiy davlatlar bojxona xizmatidagi texnika vositalarining turlari",
+      "soat": 2,
+      "mavzudan_keyin": 2
+    },
+    {
+      "topshiriq": "Qidiruv vositalarida mustaqil topshiriqlar",
+      "soat": 4,
+      "mavzudan_keyin": 3
+    },
+    {
+      "topshiriq": "Qiyoslash vositalarida mustaqil topshiriqlar",
+      "soat": 4,
+      "mavzudan_keyin": 4
+    },
+    {
+      "topshiriq": "Radioaktiv nurlanishning taʼsiri, himoya usullari, zamonaviy radiatsion nazorat qurilmalari",
+      "soat": 6,
+      "mavzudan_keyin": 5
+    }
+  ],
+  "yB": [
+    {
+      "topshiriq": "Aloqa vositalari bilan ishlash",
+      "soat": 4,
+      "mavzudan_keyin": 6
+    },
+    {
+      "topshiriq": "Tovushni yozuvchi va tasvirga oluvchi vositalar",
+      "soat": 2,
+      "mavzudan_keyin": 7
+    },
+    {
+      "topshiriq": "Simfox: qoʻl yuki va bagajda yashirilgan predmetlarni aniqlash",
+      "soat": 4,
+      "mavzudan_keyin": 9
+    },
+    {
+      "topshiriq": "Simfox: yuk transportida yashirilgan predmetlarni aniqlash",
+      "soat": 2,
+      "mavzudan_keyin": 9
+    }
+  ],
+  "bB": [
+    {
+      "topshiriq": "Simfox: qoʻl yuki va bagajda yashirilgan predmetlarni aniqlash",
+      "soat": 6,
+      "mavzudan_keyin": 9
+    },
+    {
+      "topshiriq": "Simfox: yuk transportida yashirilgan predmetlarni aniqlash",
+      "soat": 4,
+      "mavzudan_keyin": 9
+    }
+  ]
+}

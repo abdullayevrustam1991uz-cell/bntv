@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "nomi_uz": "Oʻzbekiston Respublikasi bojxona tizimida bojxona nazoratining texnika vositalarini qoʻllashni tashkil etish amaliyoti, ularning ahamiyati va asosiy vazifalari",
+    "nomi_ru": "Технические средства, применяемые в таможенных органах Республики Узбекистан, значение и назначение технических средств",
+    "dastur_mazmuni": "Nazoratning texnik vositalari haqida tushuncha. Bojxona texnikasi. Bojxona tizimida texnika vositalarining tutgan oʻrni va ahamiyati. Qoʻllashning qonuniy asoslari."
+  },
+  {
+    "id": 2,
+    "nomi_uz": "Bojxona xizmatida qoʻllaniladigan bojxona nazoratining texnika vositalarining turlari",
+    "nomi_ru": "Виды технических средств, применяемых таможенными службами. Охрана труда и техническая безопасность",
+    "dastur_mazmuni": "Texnika vositalari qoʻllanadigan tezkor vazifalar klassifikatsiyasi. Vazifalarga qarab sinflari, joylarda qoʻllash. Mehnat va texnika xavfsizligini taʼminlash."
+  },
+  {
+    "id": 3,
+    "nomi_uz": "Qidiruvning texnik vositalari",
+    "nomi_ru": "Технические средства поиска",
+    "dastur_mazmuni": "Metallodetektorlar — portativ, statsionar va qoʻlda olib yuriladigan. Koʻrik oynalari, endoskoplar-boroskoplar, fleksoskoplar. Elektr fonarlar, koʻrik shuplari. Baster qurilmasi. Lazerli masofa oʻlchovchi. Narkotik va portlovchi moddalarni aniqlovchi tizim."
+  },
+  {
+    "id": 4,
+    "nomi_uz": "Qiyoslashning texnik vositalari",
+    "nomi_ru": "Технические средства идентификации",
+    "dastur_mazmuni": "Ultrabinafsha yoritgich. Valyuta detektori. Metall va qorishmalarning portativ analizatori. Elektrokimyoviy metall detektori. Ekspress-analiz uchun kimyoviy reaktivlar toʻplami. Elektron tarozilar."
+  },
+  {
+    "id": 5,
+    "nomi_uz": "Radiatsion nazoratning texnik vositalari",
+    "nomi_ru": "Радиационный контроль",
+    "dastur_mazmuni": "Radioaktivlikning kashf etilishi. Alfa, beta va gamma nurlanishlar, biologik taʼsiri. Radiatsiyaviy nazorat tartibi. Portativ qurilmalar, radiatsiyaviy peydjer. MKS-A03 radiometr-spektrometri, IdentiFINDER portativ spektrometri."
+  },
+  {
+    "id": 6,
+    "nomi_uz": "Bojxona organlarining aloqa vositalari",
+    "nomi_ru": "Технические средства оперативной связи, применяемые таможенными органами",
+    "dastur_mazmuni": "Tezkor aloqa vositalari. Aloqa orqali boshqarish, maqsadi va funksiyalari. Radiotoʻlqinlarning diapazonlarga boʻlinishi. Radiostansiyalar, radioaloqa vositalarining turlari."
+  },
+  {
+    "id": 7,
+    "nomi_uz": "Tovushni yozuvchi va tasvirga oluvchi texnik vositalar — hujjatlashtirishning texnik vositalari",
+    "nomi_ru": "Технические средства аудио- и видеофиксации",
+    "dastur_mazmuni": "Operativ suratga va tasvirga olish, vazifalari. Raqamli fotoapparat, diktofon, videokamera va boshqalar."
+  },
+  {
+    "id": 8,
+    "nomi_uz": "Audio va video maʼlumotlarni nazorat qilishning texnik vositalari",
+    "nomi_ru": "Технические средства проверки аудио- и видеоинформации",
+    "dastur_mazmuni": "Audio-video maʼlumotlarni nazorat qilish. Maʼlumot tashuvchilar: kassetalar, kompakt-disk, fleshka va vinchesterlardagi maʼlumotlarni nazorat qilish vositalari."
+  },
+  {
+    "id": 9,
+    "nomi_uz": "Bojxona nazoratida qoʻllaniladigan rentgen qurilmalari",
+    "nomi_ru": "Рентгеновские приборы, используемые в таможенном контроле",
+    "dastur_mazmuni": "Rentgen qurilmalarining turlari, tuzilishi va ishlash prinsipi. Radiatsion xavfsizlik. Yuk mashinalari, konteynerlar va temir yoʻl transportini koʻrikdan oʻtkazuvchi komplekslar. Organik va noorganik predmetlar. Rentgen tasvirini tahlil qilish."
+  },
+  {
+    "id": 10,
+    "nomi_uz": "Vizual kuzatishning texnika vositalari va ularni bojxona nazoratida qoʻllash",
+    "nomi_ru": "Технические средства визуального наблюдения и их применение при таможенном контроле",
+    "dastur_mazmuni": "Optiko-mexanik qurilmalar. Qorongʻida koʻrish qurilmalari. Televizion kuzatuv tizimlari."
+  }
+]
