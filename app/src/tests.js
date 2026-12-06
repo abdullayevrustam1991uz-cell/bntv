@@ -188,18 +188,36 @@ export function registerTestRoutes(app, db, { auth, teacher, storageDir, student
   });
 
   // Urinishlarda ishlatilgan savol o'chirilmaydi, arxivlanadi: natijalar buzilmasin.
+  // Talabalar yechgan savol arxivlanadi (natijalar saqlanadi), qolgani butunlay o'chadi.
+  function dropQuestion(q) {
+    const used = db.prepare('SELECT 1 FROM attempt_answers WHERE question_id = ? LIMIT 1').get(q.id);
+    if (used) {
+      db.prepare('UPDATE questions SET archived = 1 WHERE id = ?').run(q.id);
+    } else {
+      db.prepare('DELETE FROM questions WHERE id = ?').run(q.id);
+      removeFile(storageDir, q.image_path);
+    }
+    return !!used;
+  }
+
   app.delete('/api/questions/:id', teacher, (c) => {
     const id = Number(c.req.param('id'));
     const q = db.prepare('SELECT * FROM questions WHERE id = ? AND archived = 0').get(id);
     if (!q) return c.json({ error: 'Topilmadi' }, 404);
-    const used = db.prepare('SELECT 1 FROM attempt_answers WHERE question_id = ? LIMIT 1').get(id);
-    if (used) {
-      db.prepare('UPDATE questions SET archived = 1 WHERE id = ?').run(id);
-    } else {
-      db.prepare('DELETE FROM questions WHERE id = ?').run(id);
-      removeFile(storageDir, q.image_path);
-    }
-    return c.json({ ok: true, archived: !!used });
+    return c.json({ ok: true, archived: dropQuestion(q) });
+  });
+
+  // Mavzuning bir tildagi barcha savollari. Savol yetmay qolsa, e'lon qilingan test qoralamaga qaytadi.
+  app.delete('/api/topics/:id/questions', teacher, (c) => {
+    const id = Number(c.req.param('id'));
+    const lang = c.req.query('lang');
+    if (!topicExists(id)) return c.json({ error: 'Topilmadi' }, 404);
+    if (!LANGS.includes(lang)) return c.json({ error: 'Tilni koʻrsating' }, 400);
+    const list = db.prepare('SELECT * FROM questions WHERE topic_id = ? AND lang = ? AND archived = 0').all(id, lang);
+    let archived = 0;
+    for (const q of list) if (dropQuestion(q)) archived++;
+    const r = db.prepare("UPDATE tests SET status = 'draft' WHERE kind = 'joriy' AND topic_id = ? AND lang = ? AND status = 'published'").run(id, lang);
+    return c.json({ deleted: list.length, archived, unpublished: r.changes > 0 });
   });
 
   app.post('/api/questions/:id/image', teacher, async (c) => {

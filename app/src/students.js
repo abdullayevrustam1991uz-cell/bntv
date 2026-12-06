@@ -194,7 +194,22 @@ export function registerStudentRoutes(app, db, { teacher }) {
     return c.json({ ...u, password });
   });
 
-  // Talaba o'chirilmaydi (natijalari qolishi kerak), faolsizlantiriladi.
+  // Butunlay o'chirish: talaba bilan birga uning test natijalari, progressi va sessiyalari ham o'chadi
+  // (bazada ON DELETE CASCADE). Natijalarni saqlab qolish kerak bo'lsa, faolsizlantirish ishlatiladi.
+  app.delete('/api/users/:id', teacher, (c) => {
+    const r = db.prepare("DELETE FROM users WHERE id = ? AND role = 'student'").run(Number(c.req.param('id')));
+    if (!r.changes) return c.json({ error: 'Topilmadi' }, 404);
+    return c.json({ ok: true });
+  });
+
+  app.delete('/api/groups/:id/students', teacher, (c) => {
+    const gid = Number(c.req.param('id'));
+    if (!db.prepare('SELECT 1 FROM groups WHERE id = ?').get(gid)) return c.json({ error: 'Topilmadi' }, 404);
+    const r = db.prepare("DELETE FROM users WHERE group_id = ? AND role = 'student'").run(gid);
+    return c.json({ deleted: r.changes });
+  });
+
+  // Faolsizlantirish: talaba kira olmaydi, natijalari qoladi.
   app.patch('/api/users/:id', teacher, async (c) => {
     const u = db.prepare("SELECT id FROM users WHERE id = ? AND role = 'student'").get(Number(c.req.param('id')));
     if (!u) return c.json({ error: 'Topilmadi' }, 404);

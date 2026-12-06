@@ -211,12 +211,12 @@ function renderStudents() {
     <div class="bar"><button class="btn y" id="impSave">Tanlanganlarni qoʻshish (${S.imp.students.filter((s) => !s.exists && !s.skip).length})</button><button class="btn gh" id="impCancel">Bekor qilish</button></div></section>` : '';
 
   $('app').innerHTML = `${subnav()}<div class="noprint"><div class="jh"><div><h2>Talabalar</h2><p class="note" style="margin:2px 0 0">${esc(g.name)} · faol: ${active.length}${list.length > active.length ? ` · faolsiz: ${list.length - active.length}` : ''}</p></div>
-    <div class="bar" style="margin:0"><label class="btn y" for="stuFile">Excel'dan import</label><input type="file" id="stuFile" accept=".xlsx,.csv" hidden></div></div>
+    <div class="bar" style="margin:0">${list.length ? '<button class="btn gh" id="stuDelAll">Barchasini oʻchirish</button>' : ''}<label class="btn y" for="stuFile">Excel'dan import</label><input type="file" id="stuFile" accept=".xlsx,.csv" hidden></div></div>
     <p class="note" style="margin:0 0 14px">Excel (.xlsx) yoki CSV fayl: «F.I.Sh» (yoki «Familiya», «Ism») sarlavhali ustun boʻlsin. «Login» va «Guruh» ustunlari ixtiyoriy. Login boʻlmasa, familiya va ism harfidan yasaladi (masalan <code>abdullayev.s</code>).</p>
     ${msg}</div>
     ${creds}<div class="noprint">${preview}
     <div class="bar" style="margin:0 0 14px"><label class="sr" for="newStu">Yangi talaba F.I.Sh</label><input type="text" id="newStu" placeholder="Familiya Ism Otasining ismi" style="max-width:420px"><button class="btn gh" id="addStu">Talaba qoʻshish</button></div>
-    ${list.length ? `<div class="scroll"><table><thead><tr><th>F.I.Sh</th><th>Login</th><th class="r">Oʻqilgan mavzu</th><th class="r">Testlar</th><th>Holat</th><th></th></tr></thead><tbody>${list.map((s) => `<tr${s.active ? '' : ' class="off"'}><td>${esc(s.full_name)}</td><td><code>${esc(s.login)}</code></td><td class="r">${s.completed}</td><td class="r">${s.attempts}</td><td>${s.active ? (s.last_session ? 'Kirgan' : '<span class="note">Hali kirmagan</span>') : '<span class="stat off">Faolsiz</span>'}</td><td><span class="fa"><button class="btn gh sm" data-resetpw="${s.id}">Yangi parol</button><button class="btn gh sm" data-active="${s.id}|${s.active ? 0 : 1}">${s.active ? 'Faolsizlantirish' : 'Faollashtirish'}</button></span></td></tr>`).join('')}</tbody></table></div>` : `<p class="empty">${esc(g.name)} guruhida hali talaba yoʻq. Excel roʻyxatini import qiling yoki bittadan qoʻshing.</p>`}</div>`;
+    ${list.length ? `<div class="scroll"><table><thead><tr><th>F.I.Sh</th><th>Login</th><th class="r">Oʻqilgan mavzu</th><th class="r">Testlar</th><th>Holat</th><th></th></tr></thead><tbody>${list.map((s) => `<tr${s.active ? '' : ' class="off"'}><td>${esc(s.full_name)}</td><td><code>${esc(s.login)}</code></td><td class="r">${s.completed}</td><td class="r">${s.attempts}</td><td>${s.active ? (s.last_session ? 'Kirgan' : '<span class="note">Hali kirmagan</span>') : '<span class="stat off">Faolsiz</span>'}</td><td><span class="fa"><button class="btn gh sm" data-resetpw="${s.id}">Yangi parol</button><button class="btn gh sm" data-active="${s.id}|${s.active ? 0 : 1}">${s.active ? 'Faolsizlantirish' : 'Faollashtirish'}</button><button class="btn gh sm" data-delstu="${s.id}">Oʻchirish</button></span></td></tr>`).join('')}</tbody></table></div>` : `<p class="empty">${esc(g.name)} guruhida hali talaba yoʻq. Excel roʻyxatini import qiling yoki bittadan qoʻshing.</p>`}</div>`;
 }
 
 async function loadStudents() {
@@ -343,7 +343,7 @@ function editor() {
   if (!loaded && S.tab !== 'res') body = '<p class="empty">Yuklanmoqda…</p>';
   else if (S.tab === 'lec') {
     const lec = mats('lecture')[0];
-    body = `${t.summary_uz ? `<div class="dastur"><b>Oʻquv dasturdagi mazmun</b>${esc(t.summary_uz)}</div>` : ''}<label class="lbl" for="lecTx">Maʼruza matni${ruNote}</label><textarea id="lecTx" placeholder="Maʼruza matnini shu yerga joylang yoki Word (.docx) fayldan yuklang">${esc(lec?.body ?? '')}</textarea><div class="bar"><button class="btn" id="lecSave">Saqlash</button><label class="btn gh" for="lecFile">Word yoki .txt fayldan</label><input type="file" id="lecFile" accept=".docx,.txt,.doc,.pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>${msg}</div><p class="note">Word (.docx) faylning matni maydonga tushadi, rasmlar va jadval chegaralari olinmaydi. Tekshirib, <b>Saqlash</b> ni bosing. PDF fayllarni «Taqdimot» tabiga yuklang.</p>`;
+    body = `${t.summary_uz ? `<div class="dastur"><b>Oʻquv dasturdagi mazmun</b>${esc(t.summary_uz)}</div>` : ''}<label class="lbl" for="lecTx">Maʼruza matni${ruNote}</label><textarea id="lecTx" placeholder="Maʼruza matnini shu yerga joylang yoki Word (.docx) fayldan yuklang">${esc(lec?.body ?? '')}</textarea><div class="bar"><button class="btn" id="lecSave">Saqlash</button><label class="btn gh" for="lecFile">Word yoki .txt fayldan</label><input type="file" id="lecFile" accept=".docx,.txt,.doc,.pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>${lec ? `<button class="btn gh" data-del="${lec.id}">Matnni oʻchirish</button>` : ''}${msg}</div><p class="note">Word (.docx) faylning matni maydonga tushadi, rasmlar va jadval chegaralari olinmaydi. Tekshirib, <b>Saqlash</b> ni bosing. PDF fayllarni «Taqdimot» tabiga yuklang.</p>`;
   } else if (S.tab === 'vid') {
     const v = mats('video')[0];
     body = `<label class="lbl" for="vidUrl">YouTube havolasi${ruNote}</label><input type="url" id="vidUrl" value="${esc(v?.url ?? '')}" placeholder="https://youtu.be/..."><div class="bar"><button class="btn" id="vidSave">Saqlash</button><label class="btn gh" for="vidFile">MP4 fayl yuklash</label><input type="file" id="vidFile" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>${v ? `<button class="btn gh" data-del="${v.id}">Videoni oʻchirish</button>` : ''}${msg}</div>${uploadBox()}
@@ -390,7 +390,7 @@ function testView() {
     <label class="chk"><input type="checkbox" id="tShow" ${t.show_answers ? 'checked' : ''}> Natijada toʻgʻri javoblarni koʻrsatish</label>
     <div class="bar"><button class="btn gh" id="tSave">Saqlash</button><button class="btn ${pub ? 'gh' : 'y'}" id="tPub">${pub ? 'Eʼlondan olish' : 'Saqlash va eʼlon qilish'}</button><span class="stat ${pub ? 'on' : 'off'}">${pub ? 'Eʼlon qilingan' : 'Qoralama'}</span>${msg}</div>
     <p class="note" style="margin:10px 0 14px">Bankda <b>${questions.length}</b> ta ${ru}savol · har talabaga ${Math.min(t.question_count, questions.length) || t.question_count} tasi tasodifiy tanlanadi · har savol ${perQ} ball. Savollar va variantlar har talabaga aralashtiriladi, toʻgʻri javob talaba brauzeriga yuborilmaydi. Ochilish/yopilish boʻsh boʻlsa, test eʼlon qilingan paytdan doim ochiq.</p>
-    ${questions.length ? '' : `<div class="box empty">Bu mavzu uchun ${ru}savollar hali yoʻq. Quyida qoʻlda qoʻshing yoki Word'dan import qiling.</div>`}
+    ${questions.length ? `<div class="bar" style="margin:0 0 12px"><button class="btn gh sm" id="qDelAll">Barcha savollarni oʻchirish (${questions.length})</button></div>` : `<div class="box empty">Bu mavzu uchun ${ru}savollar hali yoʻq. Quyida qoʻlda qoʻshing yoki Word'dan import qiling.</div>`}
     <ol class="ql">${questions.map((q) => `<li><div class="qh"><p>${esc(q.text)}</p><span class="fa"><label class="btn gh sm" for="qi${q.id}">${q.has_image ? 'Rasmni almashtirish' : 'Rasm qoʻshish'}</label><input type="file" id="qi${q.id}" data-qimg="${q.id}" accept="image/png,image/jpeg,image/webp" hidden>${q.has_image ? `<button class="btn gh sm" data-qimgdel="${q.id}">Rasmni olib tashlash</button>` : ''}<button class="btn gh sm" data-dq="${q.id}">Oʻchirish</button></span></div>${q.has_image ? `<img class="qimg" src="/api/questions/${q.id}/image?v=${S.imgv}" alt="Savol rasmi">` : ''}<ul>${q.options.map((o) => `<li class="${o.is_correct ? 'c' : ''}">${esc(o.text)}${o.is_correct ? ' ✓' : ''}</li>`).join('')}</ul></li>`).join('')}</ol>
     <details ${questions.length < 10 ? 'open' : ''}><summary>Savol qoʻshish</summary>
       <label class="lbl" for="nq" style="margin-top:10px">Savol matni</label><textarea id="nq" style="min-height:80px"></textarea>
@@ -830,6 +830,35 @@ document.addEventListener('click', async (e) => {
       await api('PATCH', `/api/users/${uid}`, { active: val === '1' });
       await afterStudentsChange(val === '1' ? 'Faollashtirildi' : 'Faolsizlantirildi');
     } catch (err) { showError(err); }
+    return;
+  }
+  if (b.dataset.delstu) {
+    const s = S.stu?.students?.find((x) => String(x.id) === b.dataset.delstu);
+    const who = s ? `${s.full_name} (${s.login})` : 'Talaba';
+    if (!confirm(`${who} butunlay oʻchirilsinmi?\n\nUning test natijalari va oʻqigan mavzulari ham oʻchadi, buni qaytarib boʻlmaydi. Natijalarni saqlab qolish uchun «Faolsizlantirish» ni ishlating.`)) return;
+    try {
+      await api('DELETE', `/api/users/${b.dataset.delstu}`);
+      await afterStudentsChange('Talaba oʻchirildi');
+    } catch (err) { showError(err); }
+    return;
+  }
+  if (b.id === 'stuDelAll') {
+    const g = grp();
+    const n = S.stu?.students?.length ?? 0;
+    const typed = prompt(`${g.name} guruhidagi barcha ${n} ta talaba, ularning test natijalari va progressi butunlay oʻchiriladi. Buni qaytarib boʻlmaydi.\n\nTasdiqlash uchun guruh nomini yozing: ${g.name}`);
+    if (typed === null) return;
+    if (typed.trim().toUpperCase() !== g.name.toUpperCase()) { alert('Guruh nomi mos kelmadi, hech narsa oʻchirilmadi.'); return; }
+    try {
+      const r = await api('DELETE', `/api/groups/${g.id}/students`);
+      S.creds = null;
+      await afterStudentsChange(`${r.deleted} ta talaba oʻchirildi`);
+    } catch (err) { showError(err); }
+    return;
+  }
+  if (b.id === 'qDelAll') {
+    const n = S.qbank?.questions?.length ?? 0;
+    if (!confirm(`Bu mavzuning barcha ${n} ta savoli oʻchirilsinmi?\n\nTalabalar yechgan savollar natijalarda saqlanib qoladi. Test qoralamaga qaytadi.`)) return;
+    await qbankAction(() => api('DELETE', `/api/topics/${S.cur}/questions?lang=${grp().lang}`), (r) => `${r.deleted} ta savol oʻchirildi${r.unpublished ? ', test qoralamaga qaytdi' : ''}`);
     return;
   }
   if (b.id === 'credCsv') { downloadCreds(); return; }

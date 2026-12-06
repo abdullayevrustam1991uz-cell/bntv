@@ -162,6 +162,39 @@ test('faolsizlantirilgan talaba kira olmaydi, roʻyxatda qoladi', async () => {
   assert.ok(list.students.some((s) => s.login === 'abdullayev.s2' && s.active === 0));
 });
 
+test('talaba butunlay oʻchiriladi: natijalari va progressi ham; guruh boʻyicha hammasi', async () => {
+  const add = await (await json('POST', `/api/groups/${groupId}/students`, teacher, { students: [{ full_name: 'Oʻchiriladigan Bir' }, { full_name: 'Oʻchiriladigan Ikki' }] })).json();
+  const [a] = add.created;
+  const s = (await login(a.login, a.password)).cookie;
+  const topic = db.prepare('SELECT topic_id FROM group_lessons WHERE group_id = ? LIMIT 1').get(groupId).topic_id;
+  await json('POST', `/api/topics/${topic}/complete`, s);
+  const uid = db.prepare('SELECT id FROM users WHERE login = ?').get(a.login).id;
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM progress WHERE user_id = ?').get(uid).n, 1);
+
+  // Talaba o'zini ham, boshqani ham o'chira olmaydi
+  assert.equal((await json('DELETE', `/api/users/${uid}`, s)).status, 403);
+  assert.equal((await json('DELETE', `/api/groups/${groupId}/students`, s)).status, 403);
+  // O'qituvchini bu yo'l bilan o'chirib bo'lmaydi
+  const tid = db.prepare("SELECT id FROM users WHERE role = 'teacher'").get().id;
+  assert.equal((await json('DELETE', `/api/users/${tid}`, teacher)).status, 404);
+
+  assert.equal((await json('DELETE', `/api/users/${uid}`, teacher)).status, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM progress WHERE user_id = ?').get(uid).n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM sessions WHERE user_id = ?').get(uid).n, 0);
+  assert.equal((await login(a.login, a.password)).status, 401);
+
+  // Guruh bo'yicha: faqat o'sha guruh talabalari o'chadi
+  const other = db.prepare("SELECT id FROM groups WHERE name = 'BI-324'").get().id;
+  await json('POST', `/api/groups/${other}/students`, teacher, { students: [{ full_name: 'Boshqa Guruh' }, { full_name: 'Yana Biri' }] });
+  const keep = db.prepare("SELECT COUNT(*) n FROM users WHERE group_id = ? AND role = 'student'").get(groupId).n;
+  assert.ok(keep > 0);
+  const r = await (await json('DELETE', `/api/groups/${other}/students`, teacher)).json();
+  assert.equal(r.deleted, 2);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM users WHERE group_id = ? AND role = 'student'").get(other).n, 0);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM users WHERE group_id = ? AND role = 'student'").get(groupId).n, keep);
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM users WHERE role = 'teacher'").get().n, 1);
+});
+
 test('oʻqituvchi logini sozlamadan oʻzgaradi, parol saqlanadi, band login olinmaydi', async () => {
   const d = openDb(':memory:');
   seed(d, { teacherPassword: 'oqituvchi-parol' });

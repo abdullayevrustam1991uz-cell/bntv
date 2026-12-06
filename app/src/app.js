@@ -415,6 +415,11 @@ export function createApp(db, { secureCookies = false, storageDir = process.env.
   app.all('/api/*', (c) => c.json({ error: 'Topilmadi' }, 404));
 
   // --- Interfeys (public/) ---
+  // Brauzer har safar yangi versiyani tekshiradi (o'zgarmagan bo'lsa 304), yangilanishdan keyin eski app.js qolmaydi.
+  app.use('/*', async (c, next) => {
+    await next();
+    if (c.res.status === 200 || c.res.status === 304) c.header('Cache-Control', 'no-cache');
+  });
   app.use('/*', serveStatic({ root: relative(process.cwd(), join(APP_DIR, 'public')) || '.' }));
 
   app.onError((err, c) => {

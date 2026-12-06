@@ -107,6 +107,22 @@ test('maʼruza matni Word fayldan olinadi, lekin oʻzi saqlanmaydi', async () =>
   assert.equal((await upload(`/api/topics/${id}/lecture/extract`, s, 'maruza.docx', makeDocx(['x']))).status, 403);
 });
 
+test('mavzuning barcha savollari bir tugma bilan oʻchadi, test qoralamaga qaytadi', async () => {
+  const id = topicId(4);
+  const lang = 'uz';
+  const n = db.prepare('SELECT COUNT(*) n FROM questions WHERE topic_id = ? AND lang = ? AND archived = 0').get(id, lang).n;
+  assert.ok(n > 0);
+  db.prepare("UPDATE tests SET status = 'published' WHERE kind = 'joriy' AND topic_id = ? AND lang = ?").run(id, lang);
+  const s = await loginStudent('BI-224');
+  assert.equal((await json('DELETE', `/api/topics/${id}/questions?lang=${lang}`, s)).status, 403);
+  const r = await (await json('DELETE', `/api/topics/${id}/questions?lang=${lang}`, teacher)).json();
+  assert.equal(r.deleted, n);
+  assert.equal(r.unpublished, true);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM questions WHERE topic_id = ? AND lang = ? AND archived = 0').get(id, lang).n, 0);
+  // Boshqa mavzu savollariga tegilmaydi
+  assert.ok(db.prepare('SELECT COUNT(*) n FROM questions WHERE topic_id = ? AND archived = 0').get(topicId(9)).n > 0);
+});
+
 test('oʻqituvchi savol qoʻshadi, matn va Word fayldan import qiladi', async () => {
   const id = topicId(6);
   const one = await json('POST', `/api/topics/${id}/questions`, teacher, {
