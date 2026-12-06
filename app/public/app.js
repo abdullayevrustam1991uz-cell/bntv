@@ -115,7 +115,7 @@ function header() {
   if (!S.me) { ctl.innerHTML = ''; info.hidden = true; return; }
   if (isTeacher()) {
     ctl.innerHTML = `<label class="sr" for="gSel">Guruh</label><select id="gSel">${S.groups.map((g, i) => `<option value="${i}" ${i === S.gi ? 'selected' : ''}>${esc(g.name)} · ${esc(g.semester_name)}</option>`).join('')}</select>
-      <span class="who"><b>${esc(S.me.full_name)}</b>Oʻqituvchi</span><button class="out" id="logout">Chiqish</button>`;
+      <span class="who"><b>Oʻqituvchi</b></span><button class="out" id="logout">Chiqish</button>`;
     const g = grp();
     info.hidden = false;
     info.innerHTML = `<span><b>${esc(g.direction)}</b>, ${g.course}-kurs</span><span>Semestr: <b>${esc(g.semester_name)}</b></span><span>Maʼruza <b>${g.hours_lecture}</b> · Amaliy <b>${g.hours_practice}</b> · MT <b>${g.hours_independent}</b> soat</span><span>Taʼlim tili: <b>${g.lang === 'ru' ? 'rus' : 'oʻzbek'}</b></span><span>Talabalar: <b>${g.students}</b></span>`;
