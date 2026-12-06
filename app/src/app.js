@@ -362,10 +362,10 @@ export function createApp(db, { secureCookies = false, storageDir = process.env.
 
     // Har guruhning darslar ketma-ketligi (mavzu id lari). Talabaga faqat o'z guruhi.
     const groupRows = isStudent
-      ? [{ id: user.group_id, name: user.group_name, lang: user.group_lang }]
-      : db.prepare('SELECT id, name, lang FROM groups').all();
+      ? db.prepare('SELECT id, name, lang, course FROM groups WHERE id = ?').all(user.group_id)
+      : db.prepare('SELECT id, name, lang, course FROM groups').all();
     const seq = db.prepare('SELECT topic_id FROM group_lessons WHERE group_id = ? ORDER BY position');
-    const groups = Object.fromEntries(groupRows.map((g) => [g.name, { lang: g.lang, lessons: seq.all(g.id).map((r) => r.topic_id) }]));
+    const groups = Object.fromEntries(groupRows.map((g) => [g.name, { lang: g.lang, course: g.course, lessons: seq.all(g.id).map((r) => r.topic_id) }]));
 
     const allowed = isStudent ? new Set(studentTopicIds(user)) : null;
     const topics = db.prepare('SELECT id, num, title_uz, title_ru FROM topics ORDER BY num').all()
