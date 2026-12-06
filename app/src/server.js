@@ -1,7 +1,7 @@
 import { serve } from '@hono/node-server';
 import { openDb, dbPath } from './db.js';
 import { createApp } from './app.js';
-import { seed } from './seed.js';
+import { seed, setTeacherLogin } from './seed.js';
 
 const port = Number(process.env.PORT) || 3000;
 // Serverda reverse proxy (Caddy) orqasida HOST=127.0.0.1 qo'yiladi, tashqaridan to'g'ridan-to'g'ri kirilmaydi.
@@ -17,8 +17,22 @@ if (process.env.BNTV_AUTO_SEED === '1' && db.prepare('SELECT COUNT(*) AS n FROM 
     process.exit(1);
   }
   seed(db, { teacherPassword });
-  console.log('Baza birinchi marta yaratildi. Oʻqituvchi: ibrohimov (parol BNTV_TEACHER_PASSWORD dan).');
+  console.log('Baza birinchi marta yaratildi (parol BNTV_TEACHER_PASSWORD dan).');
 }
+// O'qituvchi logini sozlamadan (masalan, BNTV_TEACHER_LOGIN=rustam). Parol o'zgarmaydi.
+if (process.env.BNTV_TEACHER_LOGIN) {
+  const r = setTeacherLogin(db, process.env.BNTV_TEACHER_LOGIN);
+  const msg = {
+    changed: 'Oʻqituvchi logini oʻzgartirildi',
+    same: 'Oʻqituvchi logini oʻzgarmagan',
+    'no-teacher': 'Oʻqituvchi akkaunti yoʻq, login oʻzgartirilmadi',
+    invalid: 'BNTV_TEACHER_LOGIN notoʻgʻri (3–32 ta lotin harfi, raqam, . _ -)',
+    taken: 'BNTV_TEACHER_LOGIN band: shu login boshqa foydalanuvchida',
+  }[r];
+  console.log(`${msg}: ${process.env.BNTV_TEACHER_LOGIN}`);
+}
+const teacherRow = db.prepare("SELECT login FROM users WHERE role = 'teacher' ORDER BY id LIMIT 1").get();
+if (teacherRow) console.log(`Oʻqituvchi logini: ${teacherRow.login}`);
 // Serverda HTTPS orqali ishlaganda BNTV_SECURE_COOKIES=1 qo'yiladi.
 const app = createApp(db, { secureCookies: process.env.BNTV_SECURE_COOKIES === '1' });
 

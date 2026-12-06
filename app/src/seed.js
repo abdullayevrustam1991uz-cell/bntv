@@ -13,6 +13,20 @@ const semesterOf = (name) => (name.startsWith('Kuzgi') ? 'K' : 'B');
 const directionCode = (direction) => (direction.startsWith('Yuris') ? 'y' : 'b');
 const isoDate = ([y, m, d]) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 
+// O'qituvchi loginini o'zgartirish (BNTV_TEACHER_LOGIN). Server ishga tushganda chaqiriladi.
+// Qaytaradi: 'changed' | 'same' | 'no-teacher' | 'invalid' | 'taken'.
+export function setTeacherLogin(db, login) {
+  const wanted = String(login || '').trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(wanted)) return 'invalid';
+  const teacher = db.prepare("SELECT id, login FROM users WHERE role = 'teacher' ORDER BY id LIMIT 1").get();
+  if (!teacher) return 'no-teacher';
+  if (teacher.login === wanted) return 'same';
+  const other = db.prepare('SELECT id FROM users WHERE login = ? AND id <> ?').get(wanted, teacher.id);
+  if (other) return 'taken';
+  db.prepare('UPDATE users SET login = ? WHERE id = ?').run(wanted, teacher.id);
+  return 'changed';
+}
+
 export function seed(db, { demo = false, teacherPassword } = {}) {
   if (db.prepare('SELECT COUNT(*) AS n FROM topics').get().n > 0) {
     throw new Error('Baza boʻsh emas. Qaytadan yuklash uchun: npm run seed -- --reset');

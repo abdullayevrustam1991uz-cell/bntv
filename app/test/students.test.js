@@ -2,7 +2,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { deflateRawSync, crc32 } from 'node:zlib';
 import { openDb } from '../src/db.js';
-import { seed } from '../src/seed.js';
+import { seed, setTeacherLogin } from '../src/seed.js';
 import { createApp } from '../src/app.js';
 import { extractStudents, baseLogin } from '../src/students.js';
 import { xlsxToRows, csvToRows } from '../src/sheet.js';
@@ -160,6 +160,20 @@ test('faolsizlantirilgan talaba kira olmaydi, roʻyxatda qoladi', async () => {
   assert.equal((await login('abdullayev.s2', pw)).status, 401);
   const list = await (await app.request(`/api/groups/${groupId}/students`, { headers: { cookie: teacher } })).json();
   assert.ok(list.students.some((s) => s.login === 'abdullayev.s2' && s.active === 0));
+});
+
+test('oʻqituvchi logini sozlamadan oʻzgaradi, parol saqlanadi, band login olinmaydi', async () => {
+  const d = openDb(':memory:');
+  seed(d, { teacherPassword: 'oqituvchi-parol' });
+  assert.equal(setTeacherLogin(d, 'Rustam'), 'changed');
+  assert.equal(setTeacherLogin(d, 'rustam'), 'same');
+  assert.equal(setTeacherLogin(d, 'a b'), 'invalid');
+  d.prepare("INSERT INTO users (role, login, password_hash, full_name, group_id) VALUES ('student', 'band.login', 'x', 'X', (SELECT id FROM groups LIMIT 1))").run();
+  assert.equal(setTeacherLogin(d, 'band.login'), 'taken');
+  const a = createApp(d, { storageDir: process.cwd() });
+  const res = await a.request('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'rustam', password: 'oqituvchi-parol' }) });
+  assert.equal(res.status, 200);
+  d.close();
 });
 
 test('talaba boshqa talabalarni koʻra olmaydi va qoʻsha olmaydi', async () => {
