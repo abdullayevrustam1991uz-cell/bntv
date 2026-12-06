@@ -88,6 +88,25 @@ test('docx dan matn olinadi', () => {
   assert.equal(docxToText(makeDocx(['?Savol & belgi', '+Ha', '-Yoʻq'])), '?Savol & belgi\n+Ha\n-Yoʻq\n');
 });
 
+test('maʼruza matni Word fayldan olinadi, lekin oʻzi saqlanmaydi', async () => {
+  const id = topicId(5);
+  const r = await upload(`/api/topics/${id}/lecture/extract`, teacher, 'maruza.docx', makeDocx(['1. Kirish', '', '  Rentgen   apparati & skaner  ', 'Xulosa']));
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).text, '1. Kirish\n\nRentgen apparati & skaner\n\nXulosa');
+  assert.equal(db.prepare("SELECT COUNT(*) n FROM materials WHERE topic_id = ? AND kind = 'lecture'").get(id).n, 0);
+
+  const doc = await upload(`/api/topics/${id}/lecture/extract`, teacher, 'eski.doc', Buffer.from([0xd0, 0xcf, 0x11, 0xe0]));
+  assert.equal(doc.status, 400);
+  assert.match((await doc.json()).error, /\.docx/);
+  const pdf = await upload(`/api/topics/${id}/lecture/extract`, teacher, 'a.pdf', Buffer.from('%PDF-1.4'));
+  assert.match((await pdf.json()).error, /Taqdimot/);
+  const broken = await upload(`/api/topics/${id}/lecture/extract`, teacher, 'buzuq.docx', Buffer.from('bu zip emas'));
+  assert.equal(broken.status, 400);
+
+  const s = await loginStudent('BI-224');
+  assert.equal((await upload(`/api/topics/${id}/lecture/extract`, s, 'maruza.docx', makeDocx(['x']))).status, 403);
+});
+
 test('oʻqituvchi savol qoʻshadi, matn va Word fayldan import qiladi', async () => {
   const id = topicId(6);
   const one = await json('POST', `/api/topics/${id}/questions`, teacher, {

@@ -43,6 +43,15 @@ const decodeXml = (s) => s
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
   .replace(/&amp;/g, '&');
 
+// Ma'ruza uchun: paragraflar orasida bo'sh qator, ortiqcha bo'shliqlarsiz.
+export function docxToLecture(buf) {
+  return docxToText(buf)
+    .split('\n')
+    .map((l) => l.replace(/[ \t ]+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n\n');
+}
+
 // Word hujjatidan oddiy matn: har bir paragraf alohida qatorda.
 export function docxToText(buf) {
   const xml = readZipEntry(buf, 'word/document.xml');

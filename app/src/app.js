@@ -2,13 +2,14 @@ import { Hono } from 'hono';
 import { getCookie } from 'hono/cookie';
 import { secureHeaders } from 'hono/secure-headers';
 import { serveStatic } from '@hono/node-server/serve-static';
-import { join, relative } from 'node:path';
+import { join, relative, extname } from 'node:path';
 import {
   COOKIE, verifyPassword, createSession, destroySession, userFromToken,
   setSessionCookie, clearSessionCookie, requireUser,
 } from './auth.js';
 import { APP_DIR, DEFAULT_STORAGE, tx } from './db.js';
-import { saveUpload, storagePath, removeFile, fileResponse, UploadError } from './files.js';
+import { saveUpload, readBody, storagePath, removeFile, fileResponse, UploadError } from './files.js';
+import { docxToLecture } from './zip.js';
 import { registerTestRoutes } from './tests.js';
 import { registerStudentRoutes } from './students.js';
 
@@ -203,6 +204,28 @@ export function createApp(db, { secureCookies = false, storageDir = process.env.
       removeFile(storageDir, r.file_path);
     }
   }
+
+  // Word (.docx) fayldan ma'ruza matnini olish. Hech narsa saqlanmaydi: matn o'qituvchiga qaytadi,
+  // u ko'rib chiqib "Saqlash" ni bosadi.
+  app.post('/api/topics/:id/lecture/extract', teacher, async (c) => {
+    const id = Number(c.req.param('id'));
+    if (!topicExists(id)) return c.json({ error: 'Topilmadi' }, 404);
+    if (c.req.header('x-bntv-upload') !== '1') return c.json({ error: 'Fayl kutilmoqda' }, 415);
+    let name;
+    try { name = decodeURIComponent(c.req.header('x-filename') || ''); } catch { name = ''; }
+    const ext = extname(name).toLowerCase();
+    if (ext === '.doc') return c.json({ error: 'Eski .doc formati. Faylni Wordʼda ochib, "Saqlash kabi" → .docx qilib saqlang' }, 400);
+    if (ext === '.pdf') return c.json({ error: 'PDFʼdan matn olinmaydi. PDF faylni "Taqdimot" tabiga yuklang yoki matnni nusxalab qoʻying' }, 400);
+    if (ext !== '.docx') return c.json({ error: 'Word (.docx) fayl kerak' }, 400);
+    try {
+      const text = docxToLecture(await readBody(c.req.raw.body, 20 * 1024 * 1024));
+      if (!text) return c.json({ error: 'Faylda matn topilmadi' }, 400);
+      return c.json({ text });
+    } catch (err) {
+      if (err instanceof UploadError) return c.json({ error: err.message }, err.status);
+      return c.json({ error: 'Faylni oʻqib boʻlmadi. U haqiqiy .docx ekanini tekshiring' }, 400);
+    }
+  });
 
   app.put('/api/topics/:id/lecture', teacher, async (c) => {
     const id = Number(c.req.param('id'));

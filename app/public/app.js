@@ -343,7 +343,7 @@ function editor() {
   if (!loaded && S.tab !== 'res') body = '<p class="empty">Yuklanmoqda…</p>';
   else if (S.tab === 'lec') {
     const lec = mats('lecture')[0];
-    body = `${t.summary_uz ? `<div class="dastur"><b>Oʻquv dasturdagi mazmun</b>${esc(t.summary_uz)}</div>` : ''}<label class="lbl" for="lecTx">Maʼruza matni${ruNote}</label><textarea id="lecTx" placeholder="Maʼruza matnini shu yerga joylang yoki .txt fayl yuklang">${esc(lec?.body ?? '')}</textarea><div class="bar"><button class="btn" id="lecSave">Saqlash</button><label class="btn gh" for="lecFile">Fayldan yuklash (.txt)</label><input type="file" id="lecFile" accept=".txt,text/plain" hidden>${msg}</div><p class="note">Word va PDF fayldan matn olish keyingi bosqichda qoʻshiladi. Hozircha matnni nusxalab qoʻying.</p>`;
+    body = `${t.summary_uz ? `<div class="dastur"><b>Oʻquv dasturdagi mazmun</b>${esc(t.summary_uz)}</div>` : ''}<label class="lbl" for="lecTx">Maʼruza matni${ruNote}</label><textarea id="lecTx" placeholder="Maʼruza matnini shu yerga joylang yoki Word (.docx) fayldan yuklang">${esc(lec?.body ?? '')}</textarea><div class="bar"><button class="btn" id="lecSave">Saqlash</button><label class="btn gh" for="lecFile">Word yoki .txt fayldan</label><input type="file" id="lecFile" accept=".docx,.txt,.doc,.pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>${msg}</div><p class="note">Word (.docx) faylning matni maydonga tushadi, rasmlar va jadval chegaralari olinmaydi. Tekshirib, <b>Saqlash</b> ni bosing. PDF fayllarni «Taqdimot» tabiga yuklang.</p>`;
   } else if (S.tab === 'vid') {
     const v = mats('video')[0];
     body = `<label class="lbl" for="vidUrl">YouTube havolasi${ruNote}</label><input type="url" id="vidUrl" value="${esc(v?.url ?? '')}" placeholder="https://youtu.be/..."><div class="bar"><button class="btn" id="vidSave">Saqlash</button><label class="btn gh" for="vidFile">MP4 fayl yuklash</label><input type="file" id="vidFile" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>${v ? `<button class="btn gh" data-del="${v.id}">Videoni oʻchirish</button>` : ''}${msg}</div>${uploadBox()}
@@ -935,9 +935,25 @@ document.addEventListener('change', async (e) => {
     return;
   }
   if (el.id === 'lecFile' && el.files[0]) {
-    const r = new FileReader();
-    r.onload = () => { $('lecTx').value = r.result; };
-    r.readAsText(el.files[0]);
+    const f = el.files[0];
+    el.value = '';
+    if (/\.txt$/i.test(f.name)) {
+      const r = new FileReader();
+      r.onload = () => { $('lecTx').value = r.result; };
+      r.readAsText(f);
+      return;
+    }
+    const tx = $('lecTx');
+    if (tx.value.trim() && !confirm('Maydondagi matn fayl matni bilan almashtiriladi. Davom etasizmi?')) return;
+    try {
+      const r = await uploadTo(`/api/topics/${S.cur}/lecture/extract`, f);
+      tx.value = r.text;
+      tx.focus();
+      tx.setSelectionRange(0, 0);
+      tx.scrollTop = 0;
+      const m = $('msg');
+      if (m) { m.className = 'okm'; m.textContent = `${f.name}: matn olindi. Tekshirib, «Saqlash» ni bosing (hali saqlanmagan)`; }
+    } catch (err) { showError(err); }
     return;
   }
   if (el.id === 'stuFile' && el.files[0]) {
