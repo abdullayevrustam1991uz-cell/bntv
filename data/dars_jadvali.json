@@ -63,7 +63,7 @@
         }
       ],
       "xona": "112 mb",
-      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "manba": "2/3-kurs dars jadvali 07.12.2026",
       "birinchi_dars": "2026-09-14",
       "birinchi_dars_taxminiy": true
     },
@@ -78,18 +78,13 @@
       ],
       "haftalik": [
         {
-          "kun": "Dushanba",
-          "juftlik": 3,
-          "vaqt": "12:00-13:20"
-        },
-        {
           "kun": "Seshanba",
           "juftlik": 2,
           "vaqt": "10:30-11:50"
         }
       ],
       "xona": "201 aud",
-      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "manba": "2/3-kurs dars jadvali 07.12.2026",
       "birinchi_dars": "2026-11-02",
       "birinchi_dars_taxminiy": true
     },
@@ -102,18 +97,13 @@
       ],
       "haftalik": [
         {
-          "kun": "Dushanba",
-          "juftlik": 4,
-          "vaqt": "15:00-16:20"
-        },
-        {
           "kun": "Seshanba",
           "juftlik": 3,
           "vaqt": "12:00-13:20"
         }
       ],
       "xona": "112 mb",
-      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "manba": "2/3-kurs dars jadvali 07.12.2026",
       "birinchi_dars": "2026-11-02",
       "birinchi_dars_taxminiy": true
     },
@@ -126,18 +116,13 @@
       ],
       "haftalik": [
         {
-          "kun": "Payshanba",
-          "juftlik": 3,
-          "vaqt": "12:00-13:20"
-        },
-        {
           "kun": "Shanba",
           "juftlik": 2,
           "vaqt": "10:30-11:50"
         }
       ],
       "xona": "112 mb",
-      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "manba": "2/3-kurs dars jadvali 07.12.2026",
       "birinchi_dars": "2026-11-02",
       "birinchi_dars_taxminiy": true
     },
@@ -150,18 +135,13 @@
       ],
       "haftalik": [
         {
-          "kun": "Chorshanba",
-          "juftlik": 3,
-          "vaqt": "12:00-13:20"
-        },
-        {
           "kun": "Shanba",
           "juftlik": 1,
           "vaqt": "09:00-10:20"
         }
       ],
       "xona": "112 mb",
-      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "manba": "2/3-kurs dars jadvali 07.12.2026",
       "birinchi_dars": "2026-11-02",
       "birinchi_dars_taxminiy": true
     },
@@ -174,18 +154,13 @@
       ],
       "haftalik": [
         {
-          "kun": "Seshanba",
-          "juftlik": 4,
-          "vaqt": "15:00-16:20"
-        },
-        {
-          "kun": "Shanba",
+          "kun": "Juma",
           "juftlik": 3,
           "vaqt": "12:00-13:20"
         }
       ],
       "xona": "112 mb",
-      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "manba": "2/3-kurs dars jadvali 07.12.2026",
       "birinchi_dars": "2026-11-02",
       "birinchi_dars_taxminiy": true
     },
@@ -201,15 +176,10 @@
           "kun": "Payshanba",
           "juftlik": 2,
           "vaqt": "10:30-11:50"
-        },
-        {
-          "kun": "Juma",
-          "juftlik": 4,
-          "vaqt": "15:00-16:20"
         }
       ],
       "xona": "112 mb",
-      "manba": "2/3-kurs dars jadvali 30.11.2026",
+      "manba": "2/3-kurs dars jadvali 07.12.2026",
       "birinchi_dars": "2026-11-02",
       "birinchi_dars_taxminiy": true
     },

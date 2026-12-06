@@ -15,6 +15,30 @@ const isoDate = ([y, m, d]) => `${y}-${String(m).padStart(2, '0')}-${String(d).p
 
 // O'qituvchi loginini o'zgartirish (BNTV_TEACHER_LOGIN). Server ishga tushganda chaqiriladi.
 // Qaytaradi: 'changed' | 'same' | 'no-teacher' | 'invalid' | 'taken'.
+// Yangi rasmiy dars jadvali kelganda: data/dars_jadvali.json dagi haftalik darslar va xona bazaga yoziladi.
+// Faqat JSON'dagi "manba" bazadagidan farq qilgan mashg'ulotlar yangilanadi, shuning uchun har ishga
+// tushishda o'qituvchining interfeysda qilgan o'zgarishlarini bosib ketmaydi. Birinchi dars sanasi o'zgarmaydi.
+export function syncSchedule(db) {
+  const schedule = read('dars_jadvali.json');
+  const get = db.prepare('SELECT id, source FROM schedule_slots WHERE code = ?');
+  const updated = [];
+  tx(db, () => {
+    for (const m of schedule.mashgulotlar) {
+      const slot = get.get(m.id);
+      if (!slot || slot.source === m.manba) continue;
+      db.prepare('UPDATE schedule_slots SET room = ?, source = ? WHERE id = ?').run(m.xona, m.manba, slot.id);
+      db.prepare('DELETE FROM slot_times WHERE slot_id = ?').run(slot.id);
+      for (const h of m.haftalik) {
+        const wd = WEEKDAYS[h.kun];
+        if (!wd) throw new Error(`Nomaʼlum kun: ${h.kun}`);
+        db.prepare('INSERT INTO slot_times (slot_id, weekday, pair_num) VALUES (?, ?, ?)').run(slot.id, wd, h.juftlik);
+      }
+      updated.push(m.id);
+    }
+  });
+  return updated;
+}
+
 export function setTeacherLogin(db, login) {
   const wanted = String(login || '').trim().toLowerCase();
   if (!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(wanted)) return 'invalid';

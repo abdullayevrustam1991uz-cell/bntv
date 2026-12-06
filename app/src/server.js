@@ -1,7 +1,7 @@
 import { serve } from '@hono/node-server';
 import { openDb, dbPath } from './db.js';
 import { createApp } from './app.js';
-import { seed, setTeacherLogin } from './seed.js';
+import { seed, setTeacherLogin, syncSchedule } from './seed.js';
 
 const port = Number(process.env.PORT) || 3000;
 // Serverda reverse proxy (Caddy) orqasida HOST=127.0.0.1 qo'yiladi, tashqaridan to'g'ridan-to'g'ri kirilmaydi.
@@ -18,6 +18,11 @@ if (process.env.BNTV_AUTO_SEED === '1' && db.prepare('SELECT COUNT(*) AS n FROM 
   }
   seed(db, { teacherPassword });
   console.log('Baza birinchi marta yaratildi (parol BNTV_TEACHER_PASSWORD dan).');
+}
+// Yangi rasmiy dars jadvali (data/dars_jadvali.json) bazaga.
+if (db.prepare('SELECT COUNT(*) AS n FROM schedule_slots').get().n > 0) {
+  const upd = syncSchedule(db);
+  if (upd.length) console.log(`Dars jadvali yangilandi: ${upd.join(', ')}`);
 }
 // O'qituvchi logini sozlamadan (masalan, BNTV_TEACHER_LOGIN=rustam). Parol o'zgarmaydi.
 if (process.env.BNTV_TEACHER_LOGIN) {

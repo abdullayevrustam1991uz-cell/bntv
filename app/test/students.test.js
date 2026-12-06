@@ -2,7 +2,7 @@ import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { deflateRawSync, crc32 } from 'node:zlib';
 import { openDb } from '../src/db.js';
-import { seed, setTeacherLogin } from '../src/seed.js';
+import { seed, setTeacherLogin, syncSchedule } from '../src/seed.js';
 import { createApp } from '../src/app.js';
 import { extractStudents, baseLogin } from '../src/students.js';
 import { xlsxToRows, csvToRows } from '../src/sheet.js';
@@ -206,6 +206,27 @@ test('oʻqituvchi logini sozlamadan oʻzgaradi, parol saqlanadi, band login olin
   const a = createApp(d, { storageDir: process.cwd() });
   const res = await a.request('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login: 'rustam', password: 'oqituvchi-parol' }) });
   assert.equal(res.status, 200);
+  d.close();
+});
+
+test('yangi rasmiy jadval bazaga faqat manba oʻzgarganda yoziladi', () => {
+  const d = openDb(':memory:');
+  seed(d, { teacherPassword: 'oqituvchi-parol' });
+  assert.deepEqual(syncSchedule(d), []); // seed JSON bilan bir xil
+  const slot = d.prepare("SELECT id FROM schedule_slots WHERE code = 'k-a-424'").get().id;
+  const times = () => d.prepare('SELECT weekday, pair_num FROM slot_times WHERE slot_id = ? ORDER BY weekday').all(slot).map((t) => `${t.weekday}-${t.pair_num}`);
+  const json = times();
+  // Eski jadval (boshqa manba) va o'qituvchi qo'lda o'zgartirgan vaqt
+  d.prepare("UPDATE schedule_slots SET source = 'eski', first_date = '2026-11-02' WHERE id = ?").run(slot);
+  d.prepare('DELETE FROM slot_times WHERE slot_id = ?').run(slot);
+  d.prepare('INSERT INTO slot_times (slot_id, weekday, pair_num) VALUES (?, 2, 4), (?, 6, 3)').run(slot, slot);
+  assert.deepEqual(syncSchedule(d), ['k-a-424']);
+  assert.deepEqual(times(), json);
+  assert.equal(d.prepare('SELECT first_date FROM schedule_slots WHERE id = ?').get(slot).first_date, '2026-11-02');
+  // Ikkinchi marta: hech narsa o'zgarmaydi, qo'lda qilingan o'zgarish saqlanadi
+  d.prepare('UPDATE slot_times SET pair_num = 1 WHERE slot_id = ?').run(slot);
+  assert.deepEqual(syncSchedule(d), []);
+  assert.notDeepEqual(times(), json);
   d.close();
 });
 
