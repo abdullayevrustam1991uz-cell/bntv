@@ -33,10 +33,14 @@ const uploadFile = (file, kind, { onProgress }) =>
 function savedTy() {
   try { const v = localStorage.getItem('bntv-ty'); return ['a', 'm', 'all'].includes(v) ? v : 'a'; } catch { return 'a'; }
 }
+// Guruh tili bo'yicha: 'uz', 'ru' yoki 'all'.
+function savedLang() {
+  try { const v = localStorage.getItem('bntv-lang'); return ['uz', 'ru', 'all'].includes(v) ? v : 'all'; } catch { return 'all'; }
+}
 const S = {
   me: null,
   groups: [], topics: [], sched: null, tests: [],
-  gi: 0, view: 'jad', cur: null, tab: 'lec', wk: null, onlyG: false, tyF: savedTy(),
+  gi: 0, view: 'jad', cur: null, tab: 'lec', wk: null, onlyG: false, tyF: savedTy(), lgF: savedLang(),
   detail: null, qbank: null, results: null, flash: '', stuTopic: null, uploading: false, imgv: 1,
   run: null, // talaba yechayotgan yoki natijasini ko'rayotgan urinish
   stu: null, imp: null, creds: null, // talabalar ro'yxati, import ko'rib chiqish, bir martalik parollar
@@ -481,7 +485,8 @@ function renderSchedule() {
   const g = grp();
   const sm = g.semester_id;
   const s0 = semStart(sm);
-  const all = semEvents(sm).filter((e) => S.tyF === 'all' || e.ty === S.tyF);
+  const slotLang = (s) => S.sched.groups[s.groups[0]]?.lang ?? 'uz';
+  const all = semEvents(sm).filter((e) => (S.tyF === 'all' || e.ty === S.tyF) && (S.lgF === 'all' || slotLang(e.slot) === S.lgF));
   const today = new Date();
   const P = PARA();
   const last = all.reduce((m, e) => (e.date > m ? e.date : m), s0);
@@ -510,7 +515,7 @@ function renderSchedule() {
   const slotsSem = S.sched.slots.filter((s) => s.semester_id === sm);
   const cfgT = `<details><summary>Jadvalni sozlash</summary><div class="scroll" style="margin-top:10px"><table><thead><tr><th>Mashgʻulot</th><th>Guruh</th><th>Haftalik darslar</th><th>Birinchi dars</th></tr></thead><tbody>${slotsSem.map((s) => `<tr><td>${esc(s.kind)}${s.source === 'namuna' ? ' <small class="note">(namuna)</small>' : ''}</td><td>${esc(s.groups.join(', '))}<br><small class="note">${esc(s.room)}</small></td><td>${slotTimes(s).map(([wd, p], k) => `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:2px 0"><select data-sw="${s.id}|${k}" aria-label="Kun">${DAYS.map((d, i) => `<option value="${i}" ${i === wd ? 'selected' : ''}>${d}</option>`).join('')}</select><select data-sp="${s.id}|${k}" aria-label="Juftlik">${P.map((pp, i) => `<option value="${i}" ${i === p ? 'selected' : ''}>${ROMAN[i]} · ${pp[0]}</option>`).join('')}</select></div>`).join('')}</td><td><input type="date" data-fd="${s.id}" value="${iso(firstDay(s))}" aria-label="Birinchi dars sanasi" style="min-width:150px"></td></tr>`).join('')}</tbody></table></div><p class="note">Birinchi dars sanasini oʻzgartirsangiz, mavzular tartibi va dars sanalari shunga qarab qayta hisoblanadi. Oʻzgarishlar serverda saqlanadi.</p><p class="err" id="jErr"></p></details>`;
   $('app').innerHTML = `${subnav()}<div class="jh"><div><h2>Dars jadvali</h2><p class="note" style="margin:2px 0 0">${esc(semOf(sm).name)} · ${wkNo}-hafta / ${wkTot} · ${fmt(wk)} – ${fmt(we)}</p></div><div class="bar" style="margin:0"><button class="btn gh sm" id="wPrev" aria-label="Oldingi hafta">← Oldingi</button><button class="btn gh sm" id="wNow">Joriy hafta</button><button class="btn gh sm" id="wNext" aria-label="Keyingi hafta">Keyingi →</button></div></div>
-  <div class="jsum"><div class="today"><b>Bugun, ${fmt(today)}</b>${tod.length ? tod.map((e) => `<span>${P[e.p]?.[0] ?? ''} · ${e.ty === 'm' ? 'maʼruza' : 'amaliy'} · ${esc(e.slot.groups.join(', '))} · ${schedTopic(e.tid)?.num ?? ''}-mavzu</span>`).join('') : `<span>${today >= s0 && today <= addD(last, 6) ? 'Bugun dars yoʻq' : 'Bu semestr hali boshlanmagan yoki tugagan'}</span>`}</div><div class="wst"><span><b>${ev.length}</b> mashgʻulot</span><span><b>${ev.length * 2}</b> soat</span><span><b>${nm}</b> maʼruza · <b>${ev.length - nm}</b> amaliy</span></div><div class="bar" style="margin:0;gap:12px"><select id="tyF" aria-label="Dars turi" style="width:auto">${[['a', 'Faqat amaliy'], ['m', 'Faqat maʼruza'], ['all', 'Maʼruza va amaliy']].map(([v, l]) => `<option value="${v}" ${S.tyF === v ? 'selected' : ''}>${l}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="onlyG" ${S.onlyG ? 'checked' : ''}> Faqat ${esc(g.name)}</label></div></div>
+  <div class="jsum"><div class="today"><b>Bugun, ${fmt(today)}</b>${tod.length ? tod.map((e) => `<span>${P[e.p]?.[0] ?? ''} · ${e.ty === 'm' ? 'maʼruza' : 'amaliy'} · ${esc(e.slot.groups.join(', '))} · ${schedTopic(e.tid)?.num ?? ''}-mavzu</span>`).join('') : `<span>${today >= s0 && today <= addD(last, 6) ? 'Bugun dars yoʻq' : 'Bu semestr hali boshlanmagan yoki tugagan'}</span>`}</div><div class="wst"><span><b>${ev.length}</b> mashgʻulot</span><span><b>${ev.length * 2}</b> soat</span><span><b>${nm}</b> maʼruza · <b>${ev.length - nm}</b> amaliy</span></div><div class="bar" style="margin:0;gap:12px"><select id="tyF" aria-label="Dars turi" style="width:auto">${[['a', 'Faqat amaliy'], ['m', 'Faqat maʼruza'], ['all', 'Maʼruza va amaliy']].map(([v, l]) => `<option value="${v}" ${S.tyF === v ? 'selected' : ''}>${l}</option>`).join('')}</select><select id="lgF" aria-label="Guruh tili" style="width:auto">${[['all', 'Barcha guruhlar'], ['uz', 'Oʻzbek guruhlar'], ['ru', 'Rus guruhlar']].map(([v, l]) => `<option value="${v}" ${S.lgF === v ? 'selected' : ''}>${l}</option>`).join('')}</select><label class="chk"><input type="checkbox" id="onlyG" ${S.onlyG ? 'checked' : ''}> Faqat ${esc(g.name)}</label></div></div>
   ${grid}${list}<p class="note">Darsni bossangiz, oʻsha guruh va mavzuning materiallari ochiladi. Kuzgi kunlar, juftliklar va auditoriyalar 2 va 3-kurs dars jadvalidan (30.11.2026 holatiga), mavzular tartibi kalendar rejadan. Birinchi dars sanalari taxminiy, «Jadvalni sozlash»da aniqlashtiring. Bahorgi jadval namuna.</p>${cfgT}`;
 }
 
@@ -954,9 +959,9 @@ document.addEventListener('change', async (e) => {
     return;
   }
   if (el.id === 'onlyG') { S.onlyG = el.checked; render(); return; }
-  if (el.id === 'tyF') {
-    S.tyF = el.value;
-    try { localStorage.setItem('bntv-ty', el.value); } catch { /* shaxsiy rejim */ }
+  if (el.id === 'tyF' || el.id === 'lgF') {
+    S[el.id] = el.value;
+    try { localStorage.setItem(el.id === 'tyF' ? 'bntv-ty' : 'bntv-lang', el.value); } catch { /* shaxsiy rejim */ }
     render();
     return;
   }
